@@ -1,0 +1,122 @@
+{
+  "provenance": "PublishedScope checked using the compiled combined proof and the paper statements included in this release.",
+  "receipt": {
+    "verified": true,
+    "sources": {
+      "module": "ScopeCheck",
+      "roots": [
+        "PublishedScope.same_set",
+        "PublishedScope.question22"
+      ],
+      "combined_sha256": "7261cd33fba2412cc9ef4b5119913a7506b911d07795debc95ed9a595a7b0828",
+      "input_objects": {
+        "AHS_Q22_Complete.olean": "d5fe44d647c696d10d13334afb4f0cf234b55180542befc5af2fb07c370dc6b2",
+        "PaperStatements.olean": "d9681ac8c682244cc54bc4f6c744a28696c018d8539ac7e674e02ab959dd45d7"
+      },
+      "statement_receipt": "4eb2280d1ce01ce1292820bfbfc69ee30b12578e73b7fab7df11a6f464c318ae"
+    },
+    "tools": {
+      "lean": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "leanchecker": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137",
+      "leanexport": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+      "nanoda_bin": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8",
+      "con-leche": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
+      "con-ron": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+    },
+    "checks": {
+      "lean": {
+        "rc": 0,
+        "seconds": 25.62,
+        "log_sha256": "6844945f188c3f0a5da5f78d99e5bcf8307a926e9dbd97c2512c7c5a72320178"
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 48.28,
+        "log_sha256": "9c80f7185aa4c53e8c6550471b6311ecad6d5668f0c8713440a2009517b5a64d"
+      },
+      "leanexport": {
+        "rc": 0,
+        "seconds": 35.09,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 29.33,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "con-leche": {
+        "rc": 0,
+        "seconds": 12.05,
+        "log_sha256": "92b2ade74d0392b4264592db28e5fcdfcb944be2ed50e8bbb54b928e19c1660f",
+        "accepted": 38301
+      },
+      "con-ron": {
+        "rc": 0,
+        "seconds": 9.55,
+        "log_sha256": "ac85bda8f03b8baa1ed1fe9c94fd0472ff0416c0734ac741ea07f1b15d86314a",
+        "accepted": 38301
+      }
+    },
+    "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "axioms": {
+      "PublishedScope.same_set": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PublishedScope.question22": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "olean_sha256": "52cb6a1886ad7701f245b3c69d17183df2556a278e411e97eeb89473b8b72715",
+    "export": {
+      "bytes": 243058393,
+      "sha256": "eef520dcbaf4f8672be8aa9660dcc477e2796a0a62676f7b3ac73ebd71f65718"
+    }
+  },
+  "transcripts": {
+    "lean": "'PublishedScope.same_set' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PublishedScope.question22' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem PublishedScope.question22 : ∀ (d : ℕ),\n  4 ≤ d →\n    ∀ (X : Finset (Fin d → ℤ)),\n      latticePoints ↑X = ↑X →\n        PaperCheck.answer X ≠ none ∧\n          (PaperCheck.answer X = some true ↔ (obs ↑X).Finite) ∧\n            (PaperCheck.answer X = some false ↔ (obs ↑X).Infinite) :=\nfun d _hd X hx =>\n  have h := hx;\n  And.casesOn (PaperCheck.question22 X) fun h0 right =>\n    And.casesOn right fun ht hf =>\n      Eq.mpr\n        (id\n          (congrArg\n            (fun _a =>\n              PaperCheck.answer X ≠ none ∧\n                (PaperCheck.answer X = some true ↔ _a.Finite) ∧ (PaperCheck.answer X = some false ↔ _a.Infinite))\n            (same_set X)))\n        ⟨fun hn => h0.mp hn h, ⟨Iff.trans ht (and_iff_right h), Iff.trans hf (and_iff_right h)⟩⟩\n",
+    "leanchecker": "replaying ScopeCheck\n",
+    "leanexport": "",
+    "nanoda": "",
+    "con-leche": "con-leche: accepted 38301 declarations (--verified)\n",
+    "con-ron": "con-ron: accepted 38301 declarations (--verified)\n"
+  },
+  "export_audit": {
+    "exporter": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "version": "4.35.0"
+      }
+    },
+    "export_sha256": "eef520dcbaf4f8672be8aa9660dcc477e2796a0a62676f7b3ac73ebd71f65718",
+    "declared_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": {
+      "PublishedScope.question22": {
+        "kind": "thm",
+        "name_index": 240517,
+        "type_index": 4244747,
+        "value_index": 4244974
+      },
+      "PublishedScope.same_set": {
+        "kind": "thm",
+        "name_index": 39758,
+        "type_index": 458104,
+        "value_index": 458276
+      }
+    }
+  }
+}

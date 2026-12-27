@@ -1,0 +1,77 @@
+{
+  "exporter": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "export_sha256": "0587215c22315a8039cc332bb5cd85c6ed78ea35227edade70a13ad6226c32e0",
+  "declared_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": {
+    "PaperCheck.answer": {
+      "kind": "def",
+      "name_index": 240481,
+      "type_index": 4243302,
+      "value_index": 4243315
+    },
+    "PaperCheck.lc_iff": {
+      "kind": "thm",
+      "name_index": 52898,
+      "type_index": 618659,
+      "value_index": 619233
+    },
+    "PaperCheck.observers_eq": {
+      "kind": "thm",
+      "name_index": 52902,
+      "type_index": 619370,
+      "value_index": 619450
+    },
+    "PaperCheck.paper11": {
+      "kind": "thm",
+      "name_index": 238304,
+      "type_index": 4077283,
+      "value_index": 4077365
+    },
+    "PaperCheck.paper12": {
+      "kind": "thm",
+      "name_index": 239882,
+      "type_index": 4221770,
+      "value_index": 4221836
+    },
+    "PaperCheck.paper13": {
+      "kind": "thm",
+      "name_index": 240434,
+      "type_index": 4242498,
+      "value_index": 4243269
+    },
+    "PaperCheck.paper51": {
+      "kind": "thm",
+      "name_index": 241491,
+      "type_index": 4268669,
+      "value_index": 4268748
+    },
+    "PaperCheck.question22": {
+      "kind": "thm",
+      "name_index": 240491,
+      "type_index": 4243835,
+      "value_index": 4244716
+    },
+    "PaperCheck.specified_line": {
+      "kind": "thm",
+      "name_index": 240612,
+      "type_index": 4252312,
+      "value_index": 4261004
+    }
+  }
+}

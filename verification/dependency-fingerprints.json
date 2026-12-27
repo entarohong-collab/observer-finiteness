@@ -1,0 +1,31 @@
+{
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "platform": "win32",
+  "note": "Reference hashes of the direct Mathlib imports in this build. Compiled hashes can vary across platforms and builds.",
+  "direct_imports": {
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic": "ec16eb22dc15aa1976c29b245281c94cbf74881b14029b9805261677ee393643",
+    "Mathlib.Algebra.BigOperators.Ring.Finset": "cb6bbc7bb64dcfb91cd93bc6d782b492b7500932586d3283d7a880b7f75e47ce",
+    "Mathlib.Basic.Real.Basic": "f366e79ea30b1e4b2b34e9f057fe4d2bd7cd72e3fc05ce50267ea1738c5c2073",
+    "Mathlib.Data.Int.Basic": "b4efea0f25ce53819ff30fd3c7c5dfa2de4d433a6669ab89d38359e429fc7337",
+    "Mathlib.Data.Finset.Card": "40a9ab4e2a1e322c888c1439ea50eb07c1aef068f4bebd211befc28e181411d6",
+    "Mathlib.Data.Finset.Image": "d0be23a8a1f734ffecce90fabcdf2456effa540e7280ebc6ee368e3668727c96",
+    "Mathlib.Data.Set.Finite.Basic": "5c9787f7dbf5e9e9649fbced7804310c5b398d97b4be8b3ff5ed76112a04201e",
+    "Mathlib.Data.Matrix.Basic": "605b538de8dd5b74eedb644ead46ce9cdb5e042209909fda3e9a9124780ecf14",
+    "Mathlib.Data.Matrix.Mul": "13130b47c90866544e3e62aa257c1bca4f7a2ef2452db85b05a31cd34c7a19b7",
+    "Mathlib.Tactic": "589150e06f904bce5b615763147d60460598bee3ed3c5307ea6f7217d1944ce2",
+    "Mathlib.Analysis.InnerProductSpace.PiL2": "c223e8f88bed92891e4ee9bb1c35f04f29fcf86af57bbb533fa63c1386203a11",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic": "b651d717ad97a4b48225d57b53479e84b50e57bb9215599f8363ecda0561349e",
+    "Mathlib.Topology.Compactness.Compact": "555846a8feacdf456bd301cf3fa844a3f37bebf9443c2da1d3f99e5e4c9e3f44",
+    "Mathlib.LinearAlgebra.Dimension.Finrank": "3b32a451874716e4d25503ba81bc809c7c603fb195af5e5bad06495669e6a3d9",
+    "Mathlib.LinearAlgebra.Matrix.ToLin": "b518cd7676557522f85a22a0ece64c1a123fa75028d8909e15fea9d4c464b7cd",
+    "Mathlib.Data.Rat.Floor": "2933b1ea0deb175763f4634eb35d8312a6478b45bfc017bdd02d014d2abf7a03",
+    "Mathlib.Analysis.Convex.KreinMilman": "407ec4df9134b03630f11bf7843891b19ba2e33da723c6c394f8698d7469b305",
+    "Mathlib.Analysis.Convex.Topology": "507b886364c1cb0ab86ef81ca16c6f19bcaf9fb96f5dab348a20ab092ef1a2a9",
+    "Mathlib.MeasureTheory.Group.GeometryOfNumbers": "bee18ea0f2f53ae638c4cc7a300e489cce347f54493c2d4a1d9bfab1be8cc90c",
+    "Mathlib.Algebra.Module.ZLattice.Basic": "be06bcafc4d9cf9322a50e7f69dc8f26d50ddf43c61a5922aa439f39a73cf38f",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar": "a17aec20040a0ba470cde16b577008921c3f525da2d6a26cbe1a1beff45be037",
+    "Mathlib.LinearAlgebra.Matrix.Adjugate": "bbf24b82577f990a11f2698934ab3945f508dadc327037880c1611cb14bd196e",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse": "517523c270ff3a51a4d926128e28bf4a0e5ce9358548ef27e656a47582212e30",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace": "4cbf2e05e2526a2ebb8a4c2f088452f564ea14318fca41935c9790d37020ff0d"
+  }
+}

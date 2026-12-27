@@ -1,0 +1,151 @@
+{
+  "source_sha": "9835b23d0bd50f7683425c04a9ea69bf6ef67321fed42339dd09e455b8ce5a37",
+  "status": 0,
+  "modules": {
+    "AHS_Q22_Defs": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 65.55,
+      "source": "f0ef8f719931ed5c3a3e4e47bf110ff651a1afc3f8c13a4891752a70038ddf77",
+      "olean": "128b67f1a6cbcdf15f5208590ce90b5447735d1d72c146a5ec810d92283ab7b6"
+    },
+    "AHS_Q22_Core": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 68.77,
+      "source": "438ff93e11da4fc690e0529e7bda7a042cfcc4e87b419eab21fe029615c4a4e9",
+      "olean": "e48c8b6e8b423407f7711e18204b9e32fadbfff4ba3d1b4ab932583e671cd15d"
+    },
+    "AHS_Q22_RayDecide": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 63.8,
+      "source": "fe94f634098951f92a0b98226daf62eb9909e9a0f6ea60b1aee0574e87272cf2",
+      "olean": "80c994e2f751e25f145aadcd7557f961892705cd226e12eba162fcf4fc0c6c64"
+    },
+    "AHS_Q22_Main": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 44.56,
+      "source": "ec6b8f857a7e70fdb30a7aa34270dfca3f63d7d320042441dee7be104bd1422e",
+      "olean": "74cc3f70f73c45f9e0913e57aa805c4533c7dfd6f4093b002c050321e4bddd6c"
+    },
+    "Q22F_Basic": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 31.53,
+      "source": "d2603b829e5bf7b447db1e27d92b38294d6465d642151269eb185ab1858814f2",
+      "olean": "81e62d66e8d2994eab0a326f73feb3b4186f9030634a8ce0c25a3f98e1e28db4"
+    },
+    "Q22F_Poly": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 32.09,
+      "source": "c64d93107b362c7e4b9e15494a92df1ca356a90b03989283fde6737d6d2a8f57",
+      "olean": "1a5a56a74507700759025ac2cc5300e0085133aad4c8d3606619cd9194fb62b0"
+    },
+    "Q22F_Unimod": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 31.19,
+      "source": "d3af42bcdd2e01bdefbd5400b4dd480b008ae4209653c016e5620f6a1fedfa33",
+      "olean": "2c25f684d1792189fcca53764d65ee788e7acfd6e0ee178014b4dc1589258b1d"
+    },
+    "Q22F_Slice": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 42.51,
+      "source": "e610df0e99cc735cba337ac1f50679debefe0572938583c3f087a0686e56d1ab",
+      "olean": "ef45d4653fc6e5437c51eeb6df0ceb70220ad82cde57d9a7e49c56e3904a22be"
+    },
+    "Q22F_Flat": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 31.83,
+      "source": "104e8f374ce670d6fc447729100ebf9f10fa40c3c54e369576db31b3dbf530e8",
+      "olean": "37c47a7154ea47e728628a93eb419632b279e4d8bc9a2c1d4d98b28d0ba97c2c"
+    },
+    "Q22F_Final": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 36.28,
+      "source": "8fe4c135f41169c9738b578941c77e221bfbea63992cf1aa2173ebc760c5e9eb",
+      "olean": "31ceed9fe09d06ab447c617185ea04e0c9cc7279347416f61cc40d568e573ae5"
+    },
+    "Q22K_Mink": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 31.7,
+      "source": "e711b36544c702a1da3ac7d1746e5bf6daf67a3e044795d5586fb1b0207a9bda",
+      "olean": "cb4abd65fc7237b35702bd925e4c94e9d06aed1a75a83e943a2b7c16fd726c1e"
+    },
+    "Q22K_Simplex": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 28.22,
+      "source": "d924f4f169bf11d320264bc2c65f21c2f1433d56f03122f883bb67e221e11cc7",
+      "olean": "0100c5bb84452c539ae8ca8c966bb1b7e1db86ed708521693ccbe2f13cb019c3"
+    },
+    "Q22K_Flat": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 124.25,
+      "source": "ce3b31a82c71f8ff75a3560f963fd034cf74914e22e650409d1795c6334e8895",
+      "olean": "83902a90c0fff60945a94c12a49a2f7ef732e7ad9b91a2cc862810070705e636"
+    },
+    "Q22K_Final": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 35.77,
+      "source": "13a47a0723e07a3e9980eefabb09cd5fb26761a11c64ad9e497d0b2ee42d2ab5",
+      "olean": "ee63d5cb3738bf971afeecbba134b174aed6ef40cbf3f8154fdadad345dc707c"
+    },
+    "Q22H_Cert": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 35.47,
+      "source": "e2968dd5235b58fdd2396ca8fda160021d1b813cffeef7dbf4cbbaf080569228",
+      "olean": "bf4941bff4a8f7196b4aef5dac12b714dfcd953f22e690e5109c76ca771482ef"
+    },
+    "Q22H_Ray": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 26.95,
+      "source": "132369eff590e6e7470c3d16daa0437f6360738eb9374bbdb35006bb80822682",
+      "olean": "3ab8655f93b9b8717d4e27190dfe2cb4fff4d4755c2bc4223cd94b188ab076cc"
+    },
+    "Q22H_Main": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 26.45,
+      "source": "611c19a49002fa98d2dcff8bba0443497290fb7db0122f253303539955104465",
+      "olean": "1d9eb55f372ab639c9c24d2f8447d98ab950e024c196a74f61393ac103bb773f"
+    },
+    "AHS_Q22_All": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 28.44,
+      "source": "4d68d79c06cc17b1ac534fbf535571f4be5b1c2a4f3f27dbdc3f4a8dc23198f9",
+      "olean": "5e54ef3fe593ed9ac34cedc6b7cb07cdb1ac3fa65b6a670b1a4d69eb7a166bd4"
+    },
+    "AHS_Q22_Effective": {
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 38.66,
+      "source": "9835b23d0bd50f7683425c04a9ea69bf6ef67321fed42339dd09e455b8ce5a37",
+      "olean": "123c1abaed6f7d78f49e622dc530a9af66e95ef929774075baede8343dc469cb"
+    }
+  },
+  "replay": {
+    "rc": 0,
+    "log_sha256": "a60187cb7d2d91b155ea0e013ccaf4d96783dd967806b058ca17bfc47686b6df",
+    "seconds": 83.69
+  },
+  "examples": {
+    "rc": 0,
+    "log_sha256": "d42af51c8de60324d640e912e6822525e011dc9f3f1fbc6ed279b4384edda616",
+    "seconds": 57.27
+  },
+  "example_source": "742675bcd9c6bd238b89ab07bd178f6d0a05e765558385a2b63566ba1c56cf5f",
+  "example_import": "For the separate modular build, the first line of Examples.lean was changed to import AHS_Q22_Effective. The Lake build uses Examples.lean as supplied."
+}

@@ -1,0 +1,115 @@
+{
+  "verified": true,
+  "sources": {
+    "module": "PaperStatements",
+    "combined_sha256": "b88397a86a7b3a489d8e9348bb5c3924d367933da46b1f84eea386fb9ad419bd",
+    "roots": [
+      "PaperCheck.lc_iff",
+      "PaperCheck.observers_eq",
+      "PaperCheck.paper11",
+      "PaperCheck.paper12",
+      "PaperCheck.paper13",
+      "PaperCheck.answer",
+      "PaperCheck.question22",
+      "PaperCheck.specified_line",
+      "PaperCheck.paper51"
+    ],
+    "core_source_sha256": "c47e279efb95bf70882d8054e8ded556971dee85e67cc2eabd4ffb489103c680",
+    "core_olean_sha256": "d5fe44d647c696d10d13334afb4f0cf234b55180542befc5af2fb07c370dc6b2"
+  },
+  "tools": {
+    "lean": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+    "leanchecker": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137",
+    "leanexport": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+    "nanoda_bin": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8",
+    "con-leche": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
+    "con-ron": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+  },
+  "checks": {
+    "lean": {
+      "rc": 0,
+      "seconds": 28.88,
+      "log_sha256": "3d12bea28c3f2649bc468722e4c0a2caea39732b19811d9a9cca0c0c00175e4f"
+    },
+    "leanchecker": {
+      "rc": 0,
+      "seconds": 101.02,
+      "log_sha256": "0143a7a38860e0e5799472ff8981aa2b37c6e5f9887e308d44959b863c4014d1"
+    },
+    "leanexport": {
+      "rc": 0,
+      "seconds": 54.19,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nanoda": {
+      "rc": 0,
+      "seconds": 32.78,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-leche": {
+      "rc": 0,
+      "seconds": 13.3,
+      "log_sha256": "b7564219d6220d673c39a0f3726b676c272f2276ead15bb2cd18704445d52e38",
+      "accepted": 38410
+    },
+    "con-ron": {
+      "rc": 0,
+      "seconds": 8.03,
+      "log_sha256": "6246629d17cc135b706cae7876fab4c10a4632e9da843746a8af9dbd079aba15",
+      "accepted": 38410
+    }
+  },
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "axioms": {
+    "PaperCheck.lc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.observers_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.paper11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.paper12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.paper13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.answer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.question22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.specified_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PaperCheck.paper51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "olean_sha256": "d9681ac8c682244cc54bc4f6c744a28696c018d8539ac7e674e02ab959dd45d7",
+  "export": {
+    "bytes": 244369566,
+    "sha256": "0587215c22315a8039cc332bb5cd85c6ed78ea35227edade70a13ad6226c32e0"
+  }
+}

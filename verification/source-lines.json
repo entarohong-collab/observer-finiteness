@@ -1,0 +1,173 @@
+{
+  "IsLatticeConvex": [
+    87
+  ],
+  "IsObserver": [
+    91
+  ],
+  "ObsSet": [
+    95
+  ],
+  "multi_point_flatness": [
+    612
+  ],
+  "eta_inequality": [
+    981
+  ],
+  "discrete_coset_finiteness": [
+    1070
+  ],
+  "exists_int_kernel_of_real_kernel": [
+    1088
+  ],
+  "step5_common_kernel_exists": [
+    1185
+  ],
+  "step7_arithmetic_line_closure": [
+    1962
+  ],
+  "growing_fiber_breaks_ray": [
+    2148
+  ],
+  "movingFiberClean_iff_forall_nat": [
+    2307
+  ],
+  "constant_slope_ray_iff": [
+    2379
+  ],
+  "twoDelta4_latticeConvex": [
+    2614
+  ],
+  "twoDelta4_arith_line": [
+    2661
+  ],
+  "twoDelta4_infinite_obs": [
+    2771
+  ],
+  "ahs_q22_theorem_A": [
+    2800
+  ],
+  "ahs_q22_ray_decidability_summary": [
+    2828
+  ],
+  "ahs_q22_width2_4d_witness": [
+    2853
+  ],
+  "polyR_subset_convexHull_rat": [
+    3162
+  ],
+  "core_arith": [
+    4716
+  ],
+  "khinchin_flatness": [
+    5683
+  ],
+  "arith_line_of_infinite_obs": [
+    5700
+  ],
+  "ahs_q22_theorem_1_1": [
+    5724
+  ],
+  "obs_finite_iff_cert": [
+    5943
+  ],
+  "ahs_q22_certificates": [
+    5970
+  ],
+  "exists_constantFiberSpec": [
+    6122
+  ],
+  "ray_test_iff": [
+    6211
+  ],
+  "ray_normalize": [
+    6335
+  ],
+  "ahs_q22_ray_test": [
+    6425
+  ],
+  "ahs_q22_dovetail": [
+    6464
+  ],
+  "test_iff": [
+    6626
+  ],
+  "eliminate_iff": [
+    6880
+  ],
+  "judge_iff": [
+    6911
+  ],
+  "cone_iff": [
+    7048
+  ],
+  "hull_iff": [
+    7066
+  ],
+  "convexCheck_iff": [
+    7098
+  ],
+  "obsCheck_iff": [
+    7111
+  ],
+  "covers_iff": [
+    7120
+  ],
+  "listCheck_iff": [
+    7132
+  ],
+  "gridCheck_iff": [
+    7206
+  ],
+  "ray_grid": [
+    7303
+  ],
+  "ticket_exact": [
+    7438
+  ],
+  "rayStops": [
+    7452
+  ],
+  "rayDecision_iff": [
+    7466
+  ],
+  "Answer": [
+    7483
+  ],
+  "Valid": [
+    7487
+  ],
+  "stage_sound": [
+    7526
+  ],
+  "stage_stops": [
+    7537
+  ],
+  "solve": [
+    7568
+  ],
+  "ahs_q22_decision": [
+    7571
+  ],
+  "finiteDecision_iff": [
+    7578
+  ],
+  "decideObservers": [
+    7592
+  ],
+  "run": [
+    7597
+  ],
+  "run_spec": [
+    7600
+  ],
+  "ahs_q22_all_dims": [
+    7624
+  ],
+  "width_twoDelta4": [
+    7669
+  ],
+  "example_4d": [
+    7692
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "revisions": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "inputs": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "7be6105fe8d7abe25ad7c75a8be170ffb20560e5d7097b845e7f2c58b29c1506",
+    "lake-manifest.json": "5b316a0ebcd4de1e8469666e7afe9972a4d1b194e3c3f6d906f8a2c1f5f4d2a2"
+  },
+  "sources": {
+    "AHS_Q22_Complete": "c47e279efb95bf70882d8054e8ded556971dee85e67cc2eabd4ffb489103c680",
+    "PaperStatements": "b88397a86a7b3a489d8e9348bb5c3924d367933da46b1f84eea386fb9ad419bd",
+    "ScopeCheck": "7261cd33fba2412cc9ef4b5119913a7506b911d07795debc95ed9a595a7b0828"
+  },
+  "default_target": "ScopeCheck",
+  "entry_point": "PublishedScope.question22",
+  "fixed_dimension": "d >= 4",
+  "decidable_for": "finite lattice-convex sets in every positive dimension",
+  "direct_import_objects_compared": 24,
+  "direct_import_objects_matching": 24,
+  "scope": "The Lake project checks the combined proof and two statement modules. The three export receipts identify the same three source files. The supplied fingerprints identify the reference environment. Binary digests may vary by platform.",
+  "additional_checks": {
+    "lean_and_external_replay": [
+      {
+        "module": "AHS_Q22_Complete",
+        "declarations": 52,
+        "exit_codes": {
+          "lean": 0,
+          "leanchecker": 0,
+          "leanexport": 0,
+          "nanoda": 0,
+          "con-leche": 0,
+          "con-ron": 0,
+          "examples": 0
+        },
+        "source_sha256": "c47e279efb95bf70882d8054e8ded556971dee85e67cc2eabd4ffb489103c680",
+        "olean_sha256": "d5fe44d647c696d10d13334afb4f0cf234b55180542befc5af2fb07c370dc6b2",
+        "export_sha256": "2d498ec4723f540912a683aae19f5b3f9dcbcb3620042dfb8cb59f2de5ddab42",
+        "transcripts_match_recorded_hashes": true
+      },
+      {
+        "module": "PaperStatements",
+        "declarations": 9,
+        "exit_codes": {
+          "lean": 0,
+          "leanchecker": 0,
+          "leanexport": 0,
+          "nanoda": 0,
+          "con-leche": 0,
+          "con-ron": 0
+        },
+        "source_sha256": "b88397a86a7b3a489d8e9348bb5c3924d367933da46b1f84eea386fb9ad419bd",
+        "olean_sha256": "d9681ac8c682244cc54bc4f6c744a28696c018d8539ac7e674e02ab959dd45d7",
+        "export_sha256": "0587215c22315a8039cc332bb5cd85c6ed78ea35227edade70a13ad6226c32e0",
+        "transcripts_match_recorded_hashes": true
+      },
+      {
+        "module": "ScopeCheck",
+        "declarations": 2,
+        "exit_codes": {
+          "lean": 0,
+          "leanchecker": 0,
+          "leanexport": 0,
+          "nanoda": 0,
+          "con-leche": 0,
+          "con-ron": 0
+        },
+        "source_sha256": "7261cd33fba2412cc9ef4b5119913a7506b911d07795debc95ed9a595a7b0828",
+        "olean_sha256": "52cb6a1886ad7701f245b3c69d17183df2556a278e411e97eeb89473b8b72715",
+        "export_sha256": "eef520dcbaf4f8672be8aa9660dcc477e2796a0a62676f7b3ac73ebd71f65718",
+        "transcripts_match_recorded_hashes": true
+      }
+    ],
+    "scope_record": "The published question was checked against the current paper statements. The receipt, export audit and transcripts are in scope.json.",
+    "local_lake_build": {
+      "verified": true,
+      "target": "ScopeCheck",
+      "checked_modules": [
+        "AHS_Q22_Complete",
+        "PaperStatements",
+        "ScopeCheck"
+      ],
+      "project_sources_built_from_scratch": true,
+      "axiom_reports_matched": {
+        "AHS_Q22_Complete": 52,
+        "PaperStatements": 9,
+        "ScopeCheck": 2
+      },
+      "git_revisions_pinned": 9,
+      "mathlib_import_objects_matching_reference": 24,
+      "preloaded_dependencies": "Mathlib release cache",
+      "exit_code": 0,
+      "olean_sha256": {
+        "AHS_Q22_Complete": "f8ffbe8e73e32c2d4590ec43cc94bbb2e7f9d942c9166d9d20d740744ab419f7",
+        "PaperStatements": "dfaa64b74beb9452b71d01ea36664721b722e0a9cad4e98c745d419ac30046ea",
+        "ScopeCheck": "60e69faa67abdd40f9bb251f4fcd1b89e5676e350cb12ed2a5e3effab5cb780c"
+      },
+      "binary_note": "Binary digests are specific to platform and build route. The direct checks and the Lake build use the same project sources.",
+      "mathlib_module_style_advisories": 24,
+      "examples_passed": 5,
+      "examples_source_sha256": "a26d43b0ea0dad506e870f5623c2258759fc827bfc09b5eba72f30334f2e6b20"
+    },
+    "second_computer_verified": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Deciding Whether a Lattice-Convex Set Has Finitely Many Observers",
+  "author": "Jae-Hwa Hong",
+  "edition": "28 December 2026",
+  "manuscript": "Paper_AHS_Q22_Decidability_Observers_AllDims.tex",
+  "tex_sha256": "46f76ef315f2eee545ce2a1632fc364f8a5484161d40a03a77ad32f39345f95c",
+  "pdf": "AHS_Q22_Observer_Finiteness.pdf",
+  "pdf_sha256": "ea9785e6fc655d7341c170677adafefa497fd57daf811297c17b11fddf75d821",
+  "pages": 15,
+  "engine": "pdfTeX 1.40.28 (TeX Live 2025/Debian)",
+  "passes": 3,
+  "final_two_passes_identical": true,
+  "undefined_references": 0,
+  "overfull_boxes": 0,
+  "formalization_section": 6,
+  "correspondence_table": 2,
+  "correspondence_page": 12,
+  "combined_source": "AHS_Q22_Complete.lean",
+  "combined_sha256": "c47e279efb95bf70882d8054e8ded556971dee85e67cc2eabd4ffb489103c680",
+  "verification_receipt_sha256": "bc6a7c0d3b7bb6d70f986001210482295b8b3683deb2596c3f854f9916c79c19",
+  "declarations_by_paper_result_with_combined_line_numbers": {
+    "Theorem 1.1": {
+      "AHSQ22.khinchin_flatness": 5683,
+      "AHSQ22.arith_line_of_infinite_obs": 5700,
+      "AHSQ22.ahs_q22_theorem_1_1": 5724
+    },
+    "Theorem 1.2": {
+      "AHSQ22.ray_normalize": 6335,
+      "AHSQ22.ahs_q22_ray_test": 6425,
+      "AHSQ22.Effective.ticket_exact": 7438,
+      "AHSQ22.Effective.rayDecision_iff": 7466
+    },
+    "Theorem 1.3 (search)": {
+      "AHSQ22.ahs_q22_certificates": 5970,
+      "AHSQ22.Effective.covers_iff": 7120,
+      "AHSQ22.Effective.stage_stops": 7537,
+      "AHSQ22.Effective.ahs_q22_decision": 7571
+    },
+    "Theorem 1.3 (interface)": {
+      "AHSQ22.Effective.run_spec": 7600,
+      "AHSQ22.Effective.ahs_q22_all_dims": 7624,
+      "AHSQ22.Effective.finiteDecision_iff": 7578
+    },
+    "Proposition 5.1": {
+      "AHSQ22.twoDelta4_arith_line": 2661,
+      "AHSQ22.Effective.width_twoDelta4": 7669,
+      "AHSQ22.Effective.example_4d": 7692
+    }
+  },
+  "source_date_epoch": 1798329600,
+  "statement_receipt_sha256": "4eb2280d1ce01ce1292820bfbfc69ee30b12578e73b7fab7df11a6f464c318ae",
+  "paper_statement_module": "PaperStatements.lean",
+  "paper_statement_sha256": "b88397a86a7b3a489d8e9348bb5c3924d367933da46b1f84eea386fb9ad419bd",
+  "paper_statement_lines": {
+    "PaperCheck.lc_iff": 24,
+    "PaperCheck.observers_eq": 44,
+    "PaperCheck.paper11": 50,
+    "PaperCheck.paper12": 59,
+    "PaperCheck.paper13": 66,
+    "PaperCheck.answer": 87,
+    "PaperCheck.question22": 89,
+    "PaperCheck.specified_line": 106,
+    "PaperCheck.paper51": 218
+  },
+  "verification_scope": "Three proof exports with overlapping dependencies. Counts are per export and must not be added.",
+  "scope_record_sha256": "9cc3fe9a71ec818642ae998463aad5e06beaf469286fdcfe1641a2f345a57c6e",
+  "scope_module_sha256": "7261cd33fba2412cc9ef4b5119913a7506b911d07795debc95ed9a595a7b0828"
+}

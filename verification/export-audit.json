@@ -1,0 +1,335 @@
+{
+  "exporter": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "export_sha256": "2d498ec4723f540912a683aae19f5b3f9dcbcb3620042dfb8cb59f2de5ddab42",
+  "declared_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": {
+    "AHSQ22.Effective.Digits.test_iff": {
+      "kind": "thm",
+      "name_index": 240140,
+      "type_index": 4221067,
+      "value_index": 4222343
+    },
+    "AHSQ22.Effective.ahs_q22_all_dims": {
+      "kind": "thm",
+      "name_index": 241326,
+      "type_index": 4276466,
+      "value_index": 4277090
+    },
+    "AHSQ22.Effective.ahs_q22_decision": {
+      "kind": "thm",
+      "name_index": 241276,
+      "type_index": 4275542,
+      "value_index": 4275564
+    },
+    "AHSQ22.Effective.cone_iff": {
+      "kind": "thm",
+      "name_index": 240625,
+      "type_index": 4244878,
+      "value_index": 4245808
+    },
+    "AHSQ22.Effective.convexCheck_iff": {
+      "kind": "thm",
+      "name_index": 240684,
+      "type_index": 4247712,
+      "value_index": 4248315
+    },
+    "AHSQ22.Effective.covers_iff": {
+      "kind": "thm",
+      "name_index": 240768,
+      "type_index": 4248815,
+      "value_index": 4249309
+    },
+    "AHSQ22.Effective.decideObservers": {
+      "kind": "def",
+      "name_index": 241318,
+      "type_index": 4275909,
+      "value_index": 4275922
+    },
+    "AHSQ22.Effective.eliminate_iff": {
+      "kind": "thm",
+      "name_index": 240326,
+      "type_index": 4236381,
+      "value_index": 4237412
+    },
+    "AHSQ22.Effective.example_4d": {
+      "kind": "thm",
+      "name_index": 241845,
+      "type_index": 4284041,
+      "value_index": 4284092
+    },
+    "AHSQ22.Effective.finiteDecision_iff": {
+      "kind": "thm",
+      "name_index": 241300,
+      "type_index": 4275622,
+      "value_index": 4275905
+    },
+    "AHSQ22.Effective.gridCheck_iff": {
+      "kind": "thm",
+      "name_index": 240908,
+      "type_index": 4257087,
+      "value_index": 4257678
+    },
+    "AHSQ22.Effective.hull_iff": {
+      "kind": "thm",
+      "name_index": 240647,
+      "type_index": 4245896,
+      "value_index": 4246819
+    },
+    "AHSQ22.Effective.judge_iff": {
+      "kind": "thm",
+      "name_index": 240513,
+      "type_index": 4237698,
+      "value_index": 4238337
+    },
+    "AHSQ22.Effective.listCheck_iff": {
+      "kind": "thm",
+      "name_index": 240774,
+      "type_index": 4249381,
+      "value_index": 4249460
+    },
+    "AHSQ22.Effective.obsCheck_iff": {
+      "kind": "thm",
+      "name_index": 240717,
+      "type_index": 4248355,
+      "value_index": 4248459
+    },
+    "AHSQ22.Effective.rayDecision_iff": {
+      "kind": "thm",
+      "name_index": 241070,
+      "type_index": 4271897,
+      "value_index": 4272044
+    },
+    "AHSQ22.Effective.rayStops": {
+      "kind": "thm",
+      "name_index": 241067,
+      "type_index": 4271611,
+      "value_index": 4271826
+    },
+    "AHSQ22.Effective.ray_grid": {
+      "kind": "thm",
+      "name_index": 240930,
+      "type_index": 4262790,
+      "value_index": 4264096
+    },
+    "AHSQ22.Effective.run": {
+      "kind": "def",
+      "name_index": 241319,
+      "type_index": 4275939,
+      "value_index": 4275958
+    },
+    "AHSQ22.Effective.run_spec": {
+      "kind": "thm",
+      "name_index": 241321,
+      "type_index": 4275983,
+      "value_index": 4276434
+    },
+    "AHSQ22.Effective.solve": {
+      "kind": "def",
+      "name_index": 241240,
+      "type_index": 4275467,
+      "value_index": 4275478
+    },
+    "AHSQ22.Effective.stage_sound": {
+      "kind": "thm",
+      "name_index": 241139,
+      "type_index": 4272759,
+      "value_index": 4273194
+    },
+    "AHSQ22.Effective.stage_stops": {
+      "kind": "thm",
+      "name_index": 241196,
+      "type_index": 4274292,
+      "value_index": 4275327
+    },
+    "AHSQ22.Effective.ticket_exact": {
+      "kind": "thm",
+      "name_index": 241044,
+      "type_index": 4271326,
+      "value_index": 4271563
+    },
+    "AHSQ22.Effective.width_twoDelta4": {
+      "kind": "thm",
+      "name_index": 241763,
+      "type_index": 4281081,
+      "value_index": 4283988
+    },
+    "AHSQ22.ahs_q22_certificates": {
+      "kind": "thm",
+      "name_index": 240001,
+      "type_index": 4213003,
+      "value_index": 4213023
+    },
+    "AHSQ22.ahs_q22_dovetail": {
+      "kind": "thm",
+      "name_index": 240018,
+      "type_index": 4213279,
+      "value_index": 4213467
+    },
+    "AHSQ22.ahs_q22_ray_decidability_summary": {
+      "kind": "thm",
+      "name_index": 169392,
+      "type_index": 2668965,
+      "value_index": 2669014
+    },
+    "AHSQ22.ahs_q22_ray_test": {
+      "kind": "thm",
+      "name_index": 239742,
+      "type_index": 4197594,
+      "value_index": 4197954
+    },
+    "AHSQ22.ahs_q22_theorem_1_1": {
+      "kind": "thm",
+      "name_index": 239484,
+      "type_index": 4176708,
+      "value_index": 4176738
+    },
+    "AHSQ22.ahs_q22_theorem_A": {
+      "kind": "thm",
+      "name_index": 169385,
+      "type_index": 2668616,
+      "value_index": 2668835
+    },
+    "AHSQ22.ahs_q22_width2_4d_witness": {
+      "kind": "thm",
+      "name_index": 169393,
+      "type_index": 2669018,
+      "value_index": 2669027
+    },
+    "AHSQ22.arith_line_of_infinite_obs": {
+      "kind": "thm",
+      "name_index": 239483,
+      "type_index": 4172776,
+      "value_index": 4176699
+    },
+    "AHSQ22.constant_slope_ray_iff": {
+      "kind": "thm",
+      "name_index": 168683,
+      "type_index": 2607462,
+      "value_index": 2640563
+    },
+    "AHSQ22.core_arith": {
+      "kind": "thm",
+      "name_index": 239036,
+      "type_index": 4157128,
+      "value_index": 4165671
+    },
+    "AHSQ22.discrete_coset_finiteness": {
+      "kind": "thm",
+      "name_index": 165319,
+      "type_index": 2501963,
+      "value_index": 2502787
+    },
+    "AHSQ22.eta_inequality": {
+      "kind": "thm",
+      "name_index": 165257,
+      "type_index": 2480729,
+      "value_index": 2486902
+    },
+    "AHSQ22.exists_constantFiberSpec": {
+      "kind": "thm",
+      "name_index": 239526,
+      "type_index": 4182428,
+      "value_index": 4184611
+    },
+    "AHSQ22.exists_int_kernel_of_real_kernel": {
+      "kind": "thm",
+      "name_index": 165832,
+      "type_index": 2521980,
+      "value_index": 2526821
+    },
+    "AHSQ22.growing_fiber_breaks_ray": {
+      "kind": "thm",
+      "name_index": 168453,
+      "type_index": 2573001,
+      "value_index": 2601135
+    },
+    "AHSQ22.khinchin_flatness": {
+      "kind": "thm",
+      "name_index": 231954,
+      "type_index": 3923719,
+      "value_index": 3923723
+    },
+    "AHSQ22.movingFiberClean_iff_forall_nat": {
+      "kind": "thm",
+      "name_index": 168607,
+      "type_index": 2601897,
+      "value_index": 2606340
+    },
+    "AHSQ22.multi_point_flatness": {
+      "kind": "thm",
+      "name_index": 58519,
+      "type_index": 690269,
+      "value_index": 712160
+    },
+    "AHSQ22.obs_finite_iff_cert": {
+      "kind": "thm",
+      "name_index": 239980,
+      "type_index": 4212488,
+      "value_index": 4212988
+    },
+    "AHSQ22.polyR_subset_convexHull_rat": {
+      "kind": "thm",
+      "name_index": 238519,
+      "type_index": 4082174,
+      "value_index": 4083593
+    },
+    "AHSQ22.ray_normalize": {
+      "kind": "thm",
+      "name_index": 239698,
+      "type_index": 4192999,
+      "value_index": 4194670
+    },
+    "AHSQ22.ray_test_iff": {
+      "kind": "thm",
+      "name_index": 239586,
+      "type_index": 4187149,
+      "value_index": 4188003
+    },
+    "AHSQ22.step5_common_kernel_exists": {
+      "kind": "thm",
+      "name_index": 167856,
+      "type_index": 2544346,
+      "value_index": 2551579
+    },
+    "AHSQ22.step7_arithmetic_line_closure": {
+      "kind": "thm",
+      "name_index": 168313,
+      "type_index": 2558459,
+      "value_index": 2568878
+    },
+    "AHSQ22.twoDelta4_arith_line": {
+      "kind": "thm",
+      "name_index": 168987,
+      "type_index": 2648401,
+      "value_index": 2656632
+    },
+    "AHSQ22.twoDelta4_infinite_obs": {
+      "kind": "thm",
+      "name_index": 169214,
+      "type_index": 2658244,
+      "value_index": 2658253
+    },
+    "AHSQ22.twoDelta4_latticeConvex": {
+      "kind": "thm",
+      "name_index": 168893,
+      "type_index": 2644312,
+      "value_index": 2647161
+    }
+  }
+}

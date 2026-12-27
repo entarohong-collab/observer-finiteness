@@ -1,0 +1,781 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.misc}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\hypersetup{pdftitle={Deciding Whether a Lattice-Convex Set Has Finitely Many Observers},
+  pdfauthor={Jae-Hwa Hong},pdfsubject={Question 22 of Averkov, Hojny, and Schymura},
+  pdfkeywords={lattice convexity, observers, decidability, Lean 4}}
+
+\tikzset{
+  lat/.style={circle, fill=black!22, inner sep=0pt, minimum size=2.2pt},
+  setpt/.style={circle, fill=black, inner sep=0pt, minimum size=4.6pt},
+  obs/.style={circle, fill=black, inner sep=0pt, minimum size=5pt},
+  nobs/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=5pt},
+  apex/.style={rectangle, fill=black, inner sep=0pt, minimum size=4.8pt},
+  bad/.style={cross out, draw=black, very thick, inner sep=0pt, minimum size=6pt}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algo}[theorem]{Algorithm}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Obs}{\operatorname{Obs}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\Flt}{\operatorname{Flt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\relint}{\operatorname{relint}}
+
+\title[Finiteness of Observer Sets]{Deciding Whether a Lattice-Convex Set\\Has Finitely Many Observers}
+
+\author{Jae-Hwa Hong}
+\address{Independent Researcher, Republic of Korea}
+\email{entarohong@gmail.com}
+\urladdr{https://orcid.org/0009-0000-2426-2695}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 52B20, 90C10; Secondary 52C07, 03B25, 68V20}
+\keywords{Relaxation complexity, lattice-convex sets, observers, decidability, flatness theorem, arithmetic lines, Lean 4 formalization}
+
+\emergencystretch=1.5em
+
+\begin{document}
+
+\begin{abstract}
+A lattice point outside a finite lattice-convex set $X\subseteq\Z^d$ is an \emph{observer} if adjoining it to $X$ preserves lattice convexity. We give an algorithm that decides whether $X$ has finitely many observers. It works uniformly in all positive dimensions and accepts sets of every affine dimension; for $d\ge 2$, a set that is not full-dimensional always has infinitely many observers (Remark~\ref{rem:lowdim}). This answers Question~22 of Averkov, Hojny, and Schymura (\emph{Math.\ Program.}\ 197, 2023).
+
+The key geometric result is that an infinite observer set contains an entire arithmetic line. We prove this by finding a direction in which finitely many slices of a moving convex hull admit a common step. A separate test decides whether a proposed arithmetic ray consists entirely of observers. Together with a finite covering criterion, this gives an algorithm that returns either the complete observer set or a ray witnessing infinitude. We formalize the main theorems in Lean~4 and prove termination and correctness of the executable algorithm. In dimension four we exhibit a line of observers for a set of lattice width two.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Write $\conv(X)$ for the convex hull of $X$ in $\R^d$. A finite set $X\subseteq\Z^d$ is \emph{lattice-convex} if $X=\conv(X)\cap\Z^d$. Which lattice points can we add to $X$ one at a time without violating this equality? These points form the \emph{observer set}
+\[
+  \Obs(X)=\{y\in\Z^d\setminus X :
+    \conv(X\cup\{y\})\cap\Z^d=X\cup\{y\}\}.
+\]
+For example, the only observers of $\{0\}$ in $\Z$ are $-1$ and $1$. In $\Z^2$, every point $(k,1)$ with $k\in\Z$ is an observer of $\{(0,0)\}$. Indeed, the segment joining the origin to $(k,1)$ has no interior lattice point. What finite evidence could certify infinitude for an arbitrary input?
+
+The question arises in the study of \emph{relaxation complexity}. The number $\rc(X)$ is the minimum number of linear inequalities defining a polyhedron $P\subseteq\R^d$ with $P\cap\Z^d=X$. Requiring rational coefficients gives $\rc_{\Q}(X)$~\cite{KaibelWeltge2015,AverkovSchymura2022,AverkovHojnySchymura2023}. Averkov and Schymura introduced observers~\cite{AverkovSchymura2022}, building on Weltge's guard sets~\cite{Weltge2015}. A polyhedron containing $X$ excludes every other lattice point if and only if it excludes all observers~\cite[Prop.~4.3]{AverkovSchymura2022}. When the observer set is finite, one can enumerate it completely and compute $\rc(X)=\rc_{\Q}(X)$~\cite[Thm.~5.1 and Algorithm~1]{AverkovSchymura2022}.
+
+For full-dimensional $X$ in the plane, the observer set is always finite~\cite{Weltge2015,AverkovSchymura2022}. In dimension three it can be infinite. Averkov and Schymura nonetheless proved that $\rc(X)$ is computable for every full-dimensional finite lattice-convex $X\subseteq\Z^3$~\cite[Thm.~6.1]{AverkovSchymura2022}. Their proof uses flatness, the classification of maximal lattice-free lattice polyhedra in dimension three~\cite{AverkovWagnerWeismantel2011,AverkovKruempelmannWeltge2017}, and a separate argument for width one. As Averkov, Hojny, and Schymura observed~\cite[Sect.~4.1]{AverkovHojnySchymura2023}, that analysis also decides finiteness of the observer set in dimension three.
+
+In any dimension, a full-dimensional $X$ has finitely many observers if its lattice width exceeds the finiteness threshold width $w^\infty(d)$~\cite[Thm.~4.7]{AverkovSchymura2022}. Here $w^\infty(3)=1$ and $w^\infty(4)=2$~\cite{BlancoHaaseHofmannSantos2021}. Equality with the threshold need not suffice. Proposition~\ref{prop:2delta4} gives a four-dimensional example at width two.
+
+\begin{quote}
+\textbf{Question 22} (Averkov, Hojny, and Schymura~\cite[p.~1189]{AverkovHojnySchymura2023}). \emph{For $d \ge 4$ fixed, is it decidable whether $\Obs(X)$ is finite?}
+\end{quote}
+
+\noindent The numbering is that of the published article. Throughout, the lattice is the ambient $\Z^d$, even when $X$ has smaller affine dimension.
+
+\subsection{Main results}
+
+We give an affirmative answer, with one algorithm for every positive dimension. The essential step is to show that infinitely many observers always have a simple witness. An \emph{arithmetic line} is a set $p_0+\Z v$, and an \emph{arithmetic ray} is a set $p_0+\Z_{\ge 0}v$, where $p_0\in\Z^d$ and $v\in\Z^d\setminus\{0\}$.
+
+\begin{theorem}[Arithmetic-line characterization]\label{thm:arith-line}
+Let $d \ge 1$ and let $X \subseteq \Z^d$ be a finite lattice-convex set. The following conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\Obs(X)$ is infinite.
+  \item There exist $p_0 \in \Z^d \setminus X$ and $v \in \Z^d \setminus \{0\}$ such that $p_0 + k v \in \Obs(X)$ for all $k \in \Z$.
+  \item There exist $p_0 \in \Z^d \setminus X$ and $v \in \Z^d \setminus \{0\}$ such that $p_0 + k v \in \Obs(X)$ for all $k \in \Z_{\ge 0}$.
+\end{enumerate}
+\end{theorem}
+
+\medskip\noindent\emph{The step on a prescribed line.}
+On a given lattice line, some congruence classes may consist entirely of observers while others contain none. Consider the unimodular simplex
+\[
+  X = \{(0,0,0),\, (0,1,0),\, (1,1,0),\, (0,0,1)\} \subseteq \Z^3,
+\]
+and let $y=(m,-2,2)$ with $m\in\Z$. The only possible integer heights in $\conv(X\cup\{y\})$ are $x_3=0,1,2$. At heights $0$ and $2$ we obtain only the three base points and the apex $y$, respectively. At height $1$ the slice is the convex hull of $(0,0,1)$ and all midpoints $(y+x)/2$ with $x\in\conv(X\cap\{x_3=0\})$. Throughout this slice $-1\le x_2\le 0$. Equality at $0$ gives only $(0,0,1)$. Equality at $-1$ forces the base point to be the origin. The only possible extra lattice point is therefore $(m/2,-1,1)$, which occurs exactly when $m$ is even. Thus
+\[
+ \Obs(X)\cap\bigl((1,-2,2)+\Z e_1\bigr)=(1,-2,2)+2\Z e_1.
+\]
+On the other hand, every $(k,1,1)$ with $k\in\Z$ is an observer of the same set. At height $1$ the new segment from $(0,0,1)$ has primitive direction $(k,1,0)$, and the base at height $0$ is unchanged (Figure~\ref{fig:delta3}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \m in {-4,...,4} \node[obs] at (\m,1.5) {};
+  \foreach \m in {-3,-1,1,3} \node[obs] at (\m,0) {};
+  \foreach \m in {-4,-2,0,2,4} \node[nobs] at (\m,0) {};
+  \node[left] at (-4.5,1.5) {$(k,1,1)$};
+  \node[left] at (-4.5,0) {$(m,-2,2)$};
+  \foreach \m in {-4,...,4} \node[font=\scriptsize] at (\m,0.75) {$\m$};
+  \foreach \a/\b in {-3/-1,-1/1,1/3} \draw[-{Stealth[length=4pt]}, thick] (\a,-0.25) to[bend right=50] (\b,-0.25);
+  \node[font=\small] at (0,-1.15) {step $(2,0,0)$};
+\end{tikzpicture}
+\caption{Observers of $X = \{(0,0,0),(0,1,0),(1,1,0),(0,0,1)\}$ on the lattice lines $\{(k,1,1)\}$ and $\{(m,-2,2)\}$. The numbers give the first coordinate. Filled dots mark observers. Each open dot in the lower row has even $m$, so its midpoint with the origin is an extra lattice point in the slice $x_3=1$.}
+\label{fig:delta3}
+\end{figure}
+\noindent We next show that a proposed ray can be checked without examining its points one at a time.
+\begin{theorem}[Decidability for rays]\label{thm:ray-decide}
+There is an algorithm which, given $d \ge 1$, a finite lattice-convex set $X \subseteq \Z^d$, a point $p_0 \in \Z^d \setminus X$, and a vector $v \in \Z^d \setminus \{0\}$, decides whether $p_0 + k v \in \Obs(X)$ for all $k \in \Z_{\ge 0}$.
+\end{theorem}
+
+Theorem~\ref{thm:ray-decide} lets us search for a witness of infinitude. In parallel, we search for a complete finite list of observers using the covering procedure of Averkov and Schymura~\cite[Algorithm~1]{AverkovSchymura2022}. Section~\ref{sec:ray} proves the covering criterion that we need.
+
+\begin{theorem}[Answer to Question~22]\label{thm:q22-decidable}
+There is an algorithm which, given $d \ge 1$ and a finite lattice-convex set $X \subseteq \Z^d$, decides whether $\Obs(X)$ is finite. If $\Obs(X)$ is finite, the algorithm outputs $\Obs(X)$; otherwise it outputs a pair $(p_0, v) \in (\Z^d \setminus X) \times (\Z^d \setminus \{0\})$ with $p_0 + \Z_{\ge 0} v \subseteq \Obs(X)$.
+\end{theorem}
+
+\begin{remark}\label{rem:lowdim}
+The finite case concerns full-dimensional sets. Let $d\ge 2$ and let $X\subseteq\Z^d$ be a finite lattice-convex set that is not full-dimensional. If $X=\emptyset$, then $\Obs(X)=\Z^d$. Otherwise $X$ lies in a hyperplane $\{x:a^\top x=\beta\}$ with $a\in\Z^d$ primitive and $\beta\in\Z$. Let $y\in\Z^d$ satisfy $a^\top y=\beta+1$, so $y\notin X$. Every point $z=w_0y+\sum_{x\in X}w_xx$ of $\conv(X\cup\{y\})$ satisfies $a^\top z=\beta+w_0$. If $z\in\Z^d$, then $w_0\in\{0,1\}$, so either $z\in\conv(X)\cap\Z^d=X$ or $z=y$. Hence every lattice point of the hyperplane $\{a^\top x=\beta+1\}$ is an observer, and this hyperplane contains arithmetic lines because $d\ge2$. Consequently $\Obs(X)$ is finite only for full-dimensional $X$, or for $d=1$ and $|X|=1$. Theorems~\ref{thm:arith-line}--\ref{thm:q22-decidable} and the algorithm do not use this observation, and it is not part of the formal development.
+\end{remark}
+
+\subsection{Outline of the proof}\label{sec:idea}
+
+\emph{Reduce to finitely many slices.}
+Choose a rational affine subspace $A$ of smallest dimension containing infinitely many observers. After a change of lattice coordinates, an observer in $A$ has the form $(\bar y,0)$. Projecting away the coordinates of $A$ leaves a fixed polytope, independent of $\bar y$. Only finitely many projected lattice points have to be considered. The slice above each of them is the convex hull of a fixed list of expressions $\lambda_i\bar y+c_i$ (Figure~\ref{fig:slices}).
+
+\emph{Find one direction for all slices.}
+When the apex is an observer, each slice contains at most $|X|+1$ lattice points. Flatness bounds its width in some integer direction $u$, which may vary with both the slice and the apex. Lemma~\ref{lem:eta} converts this width bound into a distance bound for the pair $(u,u^\top\bar y)$. Minimality of $A$ then rules out a zero relation space. For the one-dimensional relation spaces that constrain the direction of motion, we pass to a single subsequence and obtain a common nonzero integer direction $w$ (Lemma~\ref{lem:W1-nonempty}).
+
+\emph{Choose the step.}
+Choose a base observer $p_0$ avoiding finitely many exceptional subspaces. For each slice we find a positive integer that clears the denominator of the apex weight of \emph{every} lattice point in the moving hull. Table~\ref{tab:slice-types} gives the three cases. Taking the product $M$ of these integers, we move the apex by $k(Mw,0)$. A lattice point with apex weight $w_0$ can now be moved back by $k(Mw_0)(w,0)$, an integer vector. At the base observer only weights $0$ and $1$ are possible. Thus the lattice point either belongs to $X$ or is the moving apex itself (Figure~\ref{fig:shift}).
+
+\emph{Test a proposed ray.}
+In coordinates aligned with its direction, each fiber of the hull is an interval. If two feasible apex weights differ, the interval eventually contains too many integers. Otherwise it translates at a fixed rational speed, and one period suffices (Figure~\ref{fig:fibers}). This test does not require the subspace, direction, or modulus chosen in the existence proof.
+
+In particular, the decision algorithm needs no classification of lattice-free polytopes and no bound on the size of the first witness.
+
+\subsection{Organization and formalization}
+Section~\ref{sec:prelim} develops the width estimates used in Section~\ref{sec:arith-proof} to prove Theorem~\ref{thm:arith-line}. Section~\ref{sec:ray} proves Theorems~\ref{thm:ray-decide} and~\ref{thm:q22-decidable}. Section~\ref{sec:2delta4} gives the four-dimensional example. Section~\ref{sec:formalization} explains the Lean~4 proofs of the three main theorems and Proposition~\ref{prop:2delta4}, including the executable search and its termination. Section~\ref{sec:concluding} discusses further questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $d \ge 1$ is an integer and $\Z^d \subseteq \R^d$ is the standard integer lattice. For a nonempty bounded set $K \subseteq \R^d$ and $u \in \R^d$, the \emph{width} of $K$ in direction $u$ and the \emph{lattice width} of $K$ are
+\[
+  w(K, u) := \sup_{x \in K} u^\top x - \inf_{x \in K} u^\top x, \qquad w(K) := \inf_{u \in \Z^d \setminus \{0\}} w(K, u);
+\]
+for full-dimensional $K$ the infimum is attained. For $a\in\Q$, let $\den(a)$ be its positive denominator in lowest terms, with $\den(0)=1$.
+
+We use Khinchin's flatness theorem~\cite{Khinchin1948,BanaszczykLitvakPajorSzarek1999,ReisRothvoss2023}. For every $r\ge 1$ there is a finite constant $\Flt(r)\ge 1$ such that every nonempty compact convex set $K\subseteq\R^r$ with $\operatorname{int}(K)\cap\Z^r=\emptyset$ has $w(K,u)\le\Flt(r)$ for some $u\in\Z^r\setminus\{0\}$.
+
+For completeness, the usual statement for convex bodies extends to lower-dimensional sets as follows. If $K$ lies in a hyperplane $a^\top x=\beta$, normalize a nonzero coordinate to $a_j=1$. For a singleton every width is zero. Otherwise Dirichlet's simultaneous approximation theorem gives $u\in\Z^r$ with $u_j\ge1$ and $\|u-u_j a\|_2\operatorname{diam}(K)\le 1$. Since $a^\top(x-x')=0$ for $x,x'\in K$, we have $w(K,u)\le1$.
+
+\subsection{Flatness with few interior lattice points}
+
+We first record an elementary extension of flatness to polytopes with boundedly many interior lattice points.
+
+\begin{lemma}[Flatness with few interior points]\label{lem:multi-flat}
+Let $r \ge 1$ and $N \ge 0$ be integers and let $S \subseteq \R^r$ be a nonempty finite set whose convex hull $K = \conv(S)$ contains at most $N$ interior integer points, i.e., $|\operatorname{int}(K) \cap \Z^r| \le N$. Then there exists $u \in \Z^r \setminus \{0\}$ with
+\[
+  w(K, u) \le (N + 1)\Flt(r).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\operatorname{int}(K) = \emptyset$, then $K$ contains no interior integer point, so some $u \in \Z^r \setminus \{0\}$ satisfies $w(K, u) \le \Flt(r) \le (N + 1)\Flt(r)$. Otherwise the interior is nonempty, so $\alpha := \min_{x \in S} x_1 < \max_{x \in S} x_1 =: \beta$; choose $a, b \in S$ with $a_1 = \alpha$ and $b_1 = \beta$. For each $m \in \{0, 1, \dots, N\}$, define the homothet
+\[
+  K_m := \frac{N - m}{N + 1} a + \frac{m}{N + 1} b + \frac{1}{N + 1} K.
+\]
+By convexity of $K$, $\operatorname{int}(K_m) \subseteq \operatorname{int}(K)$, and every $y \in \operatorname{int}(K_m)$ satisfies
+\[
+  \alpha + \frac{m}{N + 1}(\beta - \alpha) < y_1 < \alpha + \frac{m + 1}{N + 1}(\beta - \alpha).
+\]
+Thus $\operatorname{int}(K_0), \dots, \operatorname{int}(K_N)$ are $N + 1$ pairwise disjoint subsets of $\operatorname{int}(K)$. Since $|\operatorname{int}(K) \cap \Z^r| \le N$, the pigeonhole principle yields an index $m_0$ with $\operatorname{int}(K_{m_0}) \cap \Z^r = \emptyset$. By Khinchin's Flatness Theorem, there exists $u \in \Z^r \setminus \{0\}$ such that $w(K_{m_0}, u) \le \Flt(r)$. Since $w(K_{m_0}, u) = \frac{1}{N + 1} w(K, u)$, we conclude $w(K, u) \le (N + 1)\Flt(r)$.
+\end{proof}
+
+\subsection{Widths of affine families of polytopes}
+
+Consider a linearly parametrized family of polytopes in $\R^r$ of the form
+\[
+  P(\bar{y}) := \conv\bigl\{ \lambda_i \bar{y} + c_i : i = 1, \dots, s \bigr\}, \qquad \lambda_i \in \R,\ c_i \in \R^r \ (s \ge 1).
+\]
+Define its \emph{relation subspace} $V \subseteq \R^r \times \R = \R^{r+1}$ by
+\[
+  V := \bigl\{ (u, \alpha) \in \R^r \times \R : u^\top c_i + \alpha \lambda_i = u^\top c_j + \alpha \lambda_j \text{ for all } 1 \le i, j \le s \bigr\}.
+\]
+Since $u^\top(\lambda_i \bar y + c_i) = u^\top c_i + (u^\top \bar y) \lambda_i$, we have $(u, u^\top \bar y) \in V$ exactly when the linear functional $x \mapsto u^\top x$ is constant on $P(\bar y)$, that is, when $w(P(\bar y), u) = 0$. Thus $V$ records the directions in which the polytopes $P(\bar y)$ are degenerate, and the next lemma says that the width grows at least linearly with the distance from this degenerate set.
+
+\begin{lemma}[Width lower bound]\label{lem:eta}
+There exists a constant $\eta > 0$ (depending only on $(\lambda_i, c_i)_{i=1}^s$) such that for all $u \in \R^r$ and $\bar{y} \in \R^r$,
+\[
+  w(P(\bar{y}), u) \ge \eta \cdot \dist\bigl((u, u^\top \bar{y}),\, V\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Define $f : \R^{r+1} \to \R_{\ge 0}$ by
+\[
+  f(u, \alpha) := \max_{1 \le i \le s} (u^\top c_i + \alpha \lambda_i) - \min_{1 \le i \le s} (u^\top c_i + \alpha \lambda_i).
+\]
+Then $f(u, u^\top \bar{y}) = w(P(\bar{y}), u)$, $f$ is continuous, positively homogeneous of degree~$1$, invariant under translation by elements of $V$, and satisfies $f(v) = 0 \iff v \in V$. Let $S := V^\perp \cap \mathbb{S}^r$. If $S = \emptyset$, then $V^\perp = \{0\}$ and $\dist((u, \alpha), V) = 0$ identically, so any $\eta > 0$ works. Otherwise $S$ is compact and nonempty, and $f > 0$ on $S$, so $\eta := \min_{v \in S} f(v) > 0$. Decomposing any $v = (u, \alpha) \in \R^{r+1}$ as $v = v_\perp + v_\parallel$ with $v_\perp \in V^\perp$ and $v_\parallel \in V$, we have $f(v)=\dist(v,V)=0$ if $v_\perp=0$. If $v_\perp\ne 0$, then
+\[
+  f(v) = f(v_\perp) = \|v_\perp\|_2 \cdot f(v_\perp / \|v_\perp\|_2) \ge \eta \|v_\perp\|_2 = \eta \cdot \dist(v, V).
+\]
+Setting $\alpha = u^\top \bar{y}$ completes the proof.
+\end{proof}
+
+\subsection{Cosets and integer kernel vectors}
+
+\begin{lemma}\label{lem:cosets}
+Let $V \subseteq \R^n$ be a rational linear subspace and let $C > 0$. Then the set $\{z \in \Z^n : \dist(z, V) \le C\}$ is contained in finitely many cosets of the sublattice $V \cap \Z^n$.
+\end{lemma}
+
+\begin{proof}
+Choose an integer matrix $B \in \Z^{t \times n}$ whose rows form a basis of $V^\perp$, so $\ker B = V$. For every $z \in \Z^n$ with $\dist(z, V) \le C$, writing $z = z_\parallel + z_\perp$ with $z_\parallel \in V$ and $\|z_\perp\|_2 \le C$ gives $\|Bz\|_\infty = \|B z_\perp\|_\infty \le \|B\|_{\mathrm{op}} C$. Hence $Bz$ ranges over a bounded box in $\Z^t$, which is finite, and $B z_1 = B z_2 \iff z_1 - z_2 \in V \cap \Z^n$.
+\end{proof}
+
+\begin{lemma}[Common kernel vector]\label{lem:common-kernel}
+Let $I$ be a finite index set, and for each $i \in I$ let $u_i, q_i \in \Z^r$, $a_i \in \R^r$, $h_i \in \Z \setminus \{0\}$, and $s_i \in \Z$. Suppose there exist sequences $(\bar{y}_n)_{n \ge 0}$ in $\Z^r$ with $\|\bar{y}_n\|_2 \to \infty$ and $(m_{i,n})_{n \ge 0}$ in $\Z$ with $|m_{i,n}| \to \infty$ for every $i \in I$, satisfying
+\[
+  m_{i,n} h_i \cdot u_i^\top (\bar{y}_n - a_i) = s_i - q_i^\top \bar{y}_n \qquad (\forall i \in I,\ \forall n \ge 0).
+\]
+Then there exists a nonzero integer vector $w \in \Z^r \setminus \{0\}$ such that $u_i^\top w = 0$ for all $i \in I$.
+\end{lemma}
+
+\begin{proof}
+Since $\|\bar{y}_n\|_2 \to \infty$, the unit vectors $\bar{y}_n / \|\bar{y}_n\|_2 \in \mathbb{S}^{r-1}$ (for large $n$) have a convergent subsequence $\bar{y}_{n_k} / \|\bar{y}_{n_k}\|_2 \to \theta \in \mathbb{S}^{r-1}$. For sufficiently large $k$, every $m_{i,n_k}$ is nonzero since the index set is finite and $|m_{i,n_k}|\to\infty$ for each $i$. Dividing the identity by $m_{i,n_k} h_i \|\bar{y}_{n_k}\|_2$ gives
+\[
+  \Bigl| u_i^\top \frac{\bar{y}_{n_k}}{\|\bar{y}_{n_k}\|_2} \Bigr|
+  \le \frac{|u_i^\top a_i|}{\|\bar{y}_{n_k}\|_2} + \frac{|s_i| / \|\bar{y}_{n_k}\|_2 + \|q_i\|_1}{|m_{i,n_k}| \cdot |h_i|} \longrightarrow 0
+\]
+as $k \to \infty$. Hence $u_i^\top \theta = 0$ for every $i \in I$. Thus the integer matrix $A$ with rows $u_i^\top$ has nontrivial real kernel ($\theta \neq 0$), so $A$ has nontrivial rational kernel (if $A$ were injective over $\Q$, a rational left inverse $B A = I_r$ would persist over $\R$, forcing $\theta = 0$). Clearing denominators in a nonzero vector $q \in \ker_{\Q}(A)$ yields $w \in \Z^r \setminus \{0\}$ with $u_i^\top w = 0$ for all $i \in I$.
+\end{proof}
+
+\section{Infinite observer sets contain arithmetic lines}\label{sec:arith-proof}
+
+Only the implication (i)~$\Rightarrow$~(ii) of Theorem~\ref{thm:arith-line} requires proof. A line contains a ray, and every ray with nonzero step contains infinitely many distinct points.
+
+\subsection{The minimal subspace and the slice polytopes}\label{sec:slices}
+
+Fix a finite lattice-convex set $X$ with infinitely many observers. Let $\mathcal{A}$ be the nonempty collection of all rational affine subspaces $A \subseteq \R^d$ with $A \cap \Z^d \neq \emptyset$ and $|\Obs(X) \cap A| = \infty$ (note $\R^d \in \mathcal{A}$). Choose $A \in \mathcal{A}$ of \emph{minimal dimension} $r := \dim A \in \{1, \dots, d\}$. By minimality:
+\begin{equation}\label{eq:min-prop}
+  \text{Every proper rational affine subspace } H \subsetneq A \text{ satisfies } |\Obs(X) \cap H| < \infty.
+\end{equation}
+Unimodular affine bijections $x \mapsto Ux + b$ with $U \in \mathrm{GL}_d(\Z)$ and $b \in \Z^d$ preserve lattice-convexity, observers, and arithmetic lines. Translate an integer point of $A$ to the origin. Clear denominators in a rational basis of the resulting linear subspace and put the basis vectors in the columns of an integer matrix. Unimodular row operations taking this matrix to Hermite normal form put its $r$ independent rows first and zeros below. We can therefore assume that
+\[
+  A = \R^r \times \{0\}^m \subseteq \R^d, \qquad m := d - r \ge 0.
+\]
+Write points of $\R^d = \R^r \times \R^m$ as $x = (x', x'')$, let $\pi(x) = x''$, and set
+\[
+  \Omega := \bigl\{ \bar{y} \in \Z^r : (\bar{y}, 0) \in \Obs(X) \bigr\}.
+\]
+For every $\bar{y} \in \Z^r$, the projection $\pi(\conv(X \cup \{(\bar{y}, 0)\}))$ equals the fixed lattice polytope $\bar{Q} := \conv(\pi(X) \cup \{0\}) \subseteq \R^m$, independent of $\bar{y}$. Let $Z := \bar{Q} \cap \Z^m$, a finite set containing $0$. When $m=0$ there is just one slice.
+
+For each $z'' \in Z$, the feasible weight polytope
+\[
+  \Lambda(z'') := \Bigl\{ (w_0, (w_x)_{x \in X}) \in \R_{\ge 0}^{1 + |X|} : w_0 + \sum_{x \in X} w_x = 1,\ \sum_{x \in X} w_x x'' = z'' \Bigr\}
+\]
+is a nonempty bounded rational polytope independent of $\bar{y}$. Each vertex solves a full-rank system of rational active constraints. By the bounded case of the Minkowski--Weyl theorem, $\Lambda(z'') = \conv\{w^{(1)}, \dots, w^{(s)}\}$ for finitely many rational vertices $w^{(i)} \in \Q_{\ge 0}^{1 + |X|}$. Setting $\lambda_i := w_0^{(i)} \in \Q \cap [0, 1]$ and $c_i := \sum_{x \in X} w_x^{(i)} x' \in \Q^r$, the slice at height $z''$ is
+\[
+  P_{z''}(\bar{y}) := \bigl\{ z' \in \R^r : (z', z'') \in \conv(X \cup \{(\bar{y}, 0)\}) \bigr\} = \conv\bigl\{ \lambda_i \bar{y} + c_i : 1 \le i \le s \bigr\}.
+\]
+Let $X_{z''} := \{x' \in \Z^r : (x', z'') \in X\}$. Then $\bar{y} \in \Omega$ if and only if $\bar{y} \notin X_0$, $P_{z''}(\bar{y}) \cap \Z^r \subseteq X_{z''}$ for all $z'' \in Z \setminus \{0\}$, and $P_0(\bar{y}) \cap \Z^r \subseteq X_0 \cup \{\bar{y}\}$ (Figure~\ref{fig:slices}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[xscale=0.78, yscale=1.15]
+  \draw[-{Stealth[length=5pt]}] (-1.5,0) -- (10.6,0) node[right] {$\R \times \{0\}$};
+  \foreach \h in {1,2} \draw[black!35, densely dashed] (-1.5,\h) -- (10.4,\h);
+  \draw[densely dotted, thick] (0,1) -- (1,2) -- (9,0) -- cycle;
+  \fill[black!10] (0,1) -- (1,2) -- (5,0) -- cycle;
+  \draw[thick] (0,1) -- (1,2) -- (5,0) -- cycle;
+  \draw[line width=2.4pt, black!60] (0,1) -- (3,1);
+  \foreach \x in {-1,...,10} \foreach \y in {0,1,2} \node[lat] at (\x,\y) {};
+  \foreach \q in {(0,1),(1,1),(2,1),(1,2)} \node[setpt] at \q {};
+  \node[apex] at (5,0) {};
+  \node[apex] at (9,0) {};
+  \node[below] at (5,-0.08) {$(\bar y, 0)$};
+  \node[below] at (9,-0.08) {$(\bar y', 0)$};
+  \node[bad] at (3,1) {};
+  \node[left] at (-1.5,0) {$z'' = 0$};
+  \node[left] at (-1.5,1) {$z'' = 1$};
+  \node[left] at (-1.5,2) {$z'' = 2$};
+\end{tikzpicture}
+\caption{The four black dots represent the set $X=\{(0,1),(1,1),(2,1),(1,2)\}$. For $\bar y\ge3$, the slice at height $1$ is $[0,(\bar y+1)/2]$. Its right endpoint is the midpoint of $(1,2)$ and the apex. For $\bar y=5$ the shaded hull contains the extra lattice point $(3,1)$ marked by a cross. The dotted outline shows $\bar y'=9$. This example illustrates the slice notation only.}
+\label{fig:slices}
+\end{figure}
+
+\subsection{Relation subspaces of the slices}\label{sec:relations}
+
+For each $z'' \in Z$, let $V_{z''} \subseteq \R^{r+1}$ be the rational relation subspace of $P_{z''}(\bar{y})$.
+
+\begin{lemma}\label{lem:dimV-ge1}
+For every $z'' \in Z$, $\dim V_{z''} \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $V_{z''} = \{0\}$ for some $z'' \in Z$. For every $\bar{y} \in \Omega$, we have $|P_{z''}(\bar{y}) \cap \Z^r| \le |X| + 1$, so Lemma~\ref{lem:multi-flat} provides $u \in \Z^r \setminus \{0\}$ with $w(P_{z''}(\bar{y}), u) \le (|X| + 2)\Flt(r)$. By Lemma~\ref{lem:eta} with $V_{z''} = \{0\}$,
+\[
+  \eta_{z''} \sqrt{\|u\|_2^2 + (u^\top \bar{y})^2} \le (|X| + 2)\Flt(r).
+\]
+Hence $(u, u^\top \bar{y})$ ranges over a finite subset of $(\Z^r \setminus \{0\}) \times \Z$, covering the infinite set $\Omega$ by finitely many proper rational hyperplanes $\{u^\top \bar{y} = k\}$ in $\R^r$, contradicting~\eqref{eq:min-prop}.
+\end{proof}
+
+To determine how a slice moves, distinguish the heights at which every feasible combination assigns the same weight to the apex. These form the set $Z_{\mathrm{tr}} := \{z'' \in Z : (0, 1) \in V_{z''}\}$.
+\begin{itemize}[leftmargin=1.8em]
+  \item If $z'' \in Z_{\mathrm{tr}}$ (\emph{pure translate}), then $\lambda_1 = \dots = \lambda_s =: \lambda_0(z'') \in \Q \cap [0, 1]$ at the vertices. Since $w_0$ is linear in the weights, $w_0=\lambda_0(z'')$ throughout $\Lambda(z'')$. Note that if $X_{z''} \neq \emptyset$ then placing weight $1$ on any $x=(x',z'')\in X$ gives a point of $\Lambda(z'')$ with $w_0 = 0$, so $\lambda_0(z'') = 0$; similarly, if $0 \in Z_{\mathrm{tr}}$ then placing weight $w_0 = 1$ gives $\lambda_0(0) = 1$ (and $X_0 = \emptyset$).
+  \item If $z'' \in Z \setminus Z_{\mathrm{tr}}$ (\emph{non-translate}), then $(0, 1) \notin V_{z''}$, so the coordinate projection $(u, \alpha) \mapsto u$ maps $V_{z''}$ isomorphically onto a rational linear subspace $U_{z''} \subseteq \R^r$ of dimension $k_{z''} := \dim U_{z''} = \dim V_{z''} \ge 1$. The last coordinate is a rational linear functional on $U_{z''}$. Extending it to $\R^r$ by completing a rational basis gives a rational vector $a_{z''} \in \Q^r$ and, by evaluating at any one vertex, a rational linear functional $\gamma_{z''} : U_{z''} \to \R$ such that
+  \[
+    V_{z''} = \bigl\{(u, u^\top a_{z''}) : u \in U_{z''}\bigr\}, \qquad u^\top c_i + (u^\top a_{z''}) \lambda_i = \gamma_{z''}(u) \quad (\forall i,\ \forall u \in U_{z''}).
+  \]
+  In particular, for every feasible $(w_0, (w_x)_x) \in \Lambda(z'')$ and every $u \in U_{z''}$,
+  \begin{equation}\label{eq:rel-identity}
+    \sum_{x \in X} w_x (u^\top x') + w_0 (u^\top a_{z''}) = \gamma_{z''}(u).
+  \end{equation}
+  Taking $w_0 = 0$, $w_{(e, z'')} = 1$ for any $e \in X_{z''}$ gives $u^\top e = \gamma_{z''}(u)$; taking $w_0 = 1$, $w_x = 0$ at $z'' = 0$ gives $\gamma_0(u) = u^\top a_0$.
+\end{itemize}
+
+\subsection{The common direction and the base observer}\label{sec:direction}
+
+Let $Z_1 := \{z'' \in Z \setminus Z_{\mathrm{tr}} : \dim U_{z''} = 1\}$ and define the rational linear subspace
+\[
+  W_1 := \bigcap_{z'' \in Z_1} U_{z''}^\perp \subseteq \R^r \qquad (W_1 := \R^r \text{ if } Z_1 = \emptyset).
+\]
+
+\begin{lemma}\label{lem:W1-nonempty}
+There exists a nonzero integer vector $w \in W_1 \cap (\Z^r \setminus \{0\})$.
+\end{lemma}
+
+\begin{proof}
+If $Z_1 = \emptyset$, take $w = e_1 \in \Z^r \setminus \{0\}$. Otherwise, for each $z'' \in Z_1$, let $u_{z''} \in \Z^r \setminus \{0\}$ be a primitive generator of $U_{z''} \cap \Z^r$, and let $h_{z''} \in \Z_{>0}$ be the denominator of $u_{z''}^\top a_{z''} \in \Q$, so that $(h_{z''} u_{z''},\, h_{z''} u_{z''}^\top a_{z''})$ generates the rank-$1$ lattice $V_{z''} \cap \Z^{r+1}$.
+
+Enumerate an infinite sequence $(\bar{y}_n)_{n \ge 0}$ of pairwise distinct points in $\Omega$; since $\Omega \subseteq \Z^r$, $\|\bar{y}_n\|_2 \to \infty$. For each $n$ and each $z'' \in Z_1$, Lemma~\ref{lem:multi-flat} and Lemma~\ref{lem:eta} yield $u_{z'',n} \in \Z^r \setminus \{0\}$ with
+\[
+  \dist\bigl((u_{z'',n},\, u_{z'',n}^\top \bar{y}_n),\, V_{z''}\bigr) \le \frac{(|X| + 2)\Flt(r)}{\eta_{z''}}.
+\]
+Lemma~\ref{lem:cosets} gives finitely many cosets for each $z''$. Since $Z_1$ is finite, we can choose one infinite subsequence on which all the cosets are fixed simultaneously. For each $z''\in Z_1$ the vector $(u_{z'',n}, u_{z'',n}^\top \bar{y}_n)$ lies in a single fixed coset $(q_{z''}, s_{z''}) + \Z(h_{z''} u_{z''}, h_{z''} u_{z''}^\top a_{z''})$, i.e., there exists $m_{z'',n} \in \Z$ such that
+\[
+  u_{z'',n} = q_{z''} + m_{z'',n} h_{z''} u_{z''}, \qquad u_{z'',n}^\top \bar{y}_n = s_{z''} + m_{z'',n} h_{z''} (u_{z''}^\top a_{z''}).
+\]
+For every $z'' \in Z_1$, we must have $|m_{z'',n}| \to \infty$: indeed, if $|m_{z'',n}|$ stayed bounded along a subsequence, then $(u_{z'',n}, u_{z'',n}^\top \bar{y}_n)$ would take finitely many values with $u_{z'',n} \neq 0$, putting infinitely many $\bar{y}_n$ into a single proper rational hyperplane, contradicting~\eqref{eq:min-prop}. Substituting the first equation into the second yields
+\[
+  m_{z'',n} h_{z''} \cdot u_{z''}^\top (\bar{y}_n - a_{z''}) = s_{z''} - q_{z''}^\top \bar{y}_n \qquad (\forall z'' \in Z_1,\ \forall n \ge 0).
+\]
+Lemma~\ref{lem:common-kernel} now produces $w \in \Z^r \setminus \{0\}$ with $u_{z''}^\top w = 0$ for all $z'' \in Z_1$, i.e., $w \in W_1 \cap (\Z^r \setminus \{0\})$.
+\end{proof}
+
+Fix $w \in W_1 \cap (\Z^r \setminus \{0\})$ from Lemma~\ref{lem:W1-nonempty}, and partition $Z \setminus Z_{\mathrm{tr}} = Z_\perp \sqcup Z_{\not\perp}$, where
+\[
+  Z_\perp := \{z'' \in Z \setminus Z_{\mathrm{tr}} : w \in U_{z''}^\perp\}, \qquad Z_{\not\perp} := \{z'' \in Z \setminus Z_{\mathrm{tr}} : w \notin U_{z''}^\perp\}.
+\]
+Notice that $Z_1 \subseteq Z_\perp$, and therefore every $z'' \in Z_{\not\perp}$ satisfies $k_{z''} = \dim U_{z''} \ge 2$. For each $z'' \in Z \setminus Z_{\mathrm{tr}}$, fix a $\Z$-basis $b_1, \dots, b_{k_{z''}}$ of $U_{z''} \cap \Z^r$ and define the surjective rational linear map $\Phi_{z''}(x) := (b_1^\top x, \dots, b_{k_{z''}}^\top x) \in \R^{k_{z''}}$. Define a proper rational affine subspace $H_{z''} \subsetneq \R^r$ by
+\[
+  H_{z''} :=
+  \begin{cases}
+    \{\bar{y} \in \R^r : \Phi_{z''}(\bar{y} - a_{z''}) = 0\} & \text{if } z'' \in Z_\perp \quad (\operatorname{codim} = k_{z''} \ge 1), \\
+    \{\bar{y} \in \R^r : \Phi_{z''}(\bar{y} - a_{z''}) \in \R \cdot \Phi_{z''}(w)\} & \text{if } z'' \in Z_{\not\perp} \quad (\operatorname{codim} = k_{z''} - 1 \ge 1).
+  \end{cases}
+\]
+By~\eqref{eq:min-prop}, $\bigcup_{z'' \in Z \setminus Z_{\mathrm{tr}}} (\Omega \cap H_{z''})$ is finite. Since $\Omega$ is infinite, we may pick $\bar{p}_0 \in \Omega \setminus \bigcup_{z'' \in Z \setminus Z_{\mathrm{tr}}} H_{z''}$.
+
+\subsection{A common step for all slices}\label{sec:closure}
+
+Consider a lattice point $z=(z',z'')$ represented with apex weight $w_0$ when the apex is $(\bar p_0+t w,0)$. For a non-translate slice, substituting~\eqref{eq:rel-identity} gives
+\begin{equation}\label{eq:motion}
+ b^\top z'-\gamma_{z''}(b)
+ = w_0\bigl(b^\top(\bar p_0-a_{z''})+t\,b^\top w\bigr),
+ \qquad b\in U_{z''}.
+\end{equation}
+We seek a single integer that clears the denominator of $w_0$ for every $t$. In $Z_\perp$ the term involving $t$ vanishes. In $Z_{\not\perp}$ we can eliminate it using two independent equations. The choice of $\bar p_0$ ensures that the coefficient of $w_0$ that remains is nonzero.
+
+For each $z'' \in Z$, define a positive integer modulus $M_{z''} \in \Z_{>0}$ as follows:
+\begin{enumerate}[label=\textbf{Case~\arabic*:}, leftmargin=5.2em]
+  \item ($z'' \in Z_{\mathrm{tr}}$) Set $M_{z''} := \den(\lambda_0(z'')) \in \Z_{>0}$.
+  \item ($z'' \in Z_\perp$) Since $\bar{p}_0 \notin H_{z''}$, some basis vector $b \in \{b_1, \dots, b_{k_{z''}}\}$ satisfies $b^\top (\bar{p}_0 - a_{z''}) \neq 0$ (and $b^\top w = 0$). Choose $D_{z''} \in \Z_{>0}$ clearing the denominators of $\gamma_{z''}(b)$ and $b^\top a_{z''}$, set $\Delta_{z''} := D_{z''} b^\top (\bar{p}_0 - a_{z''}) \in \Z \setminus \{0\}$, and set $M_{z''} := |\Delta_{z''}|$.
+  \item ($z'' \in Z_{\not\perp}$) Since $\bar{p}_0 \notin H_{z''}$, the vectors $\Phi_{z''}(\bar{p}_0 - a_{z''})$ and $\Phi_{z''}(w)$ are linearly independent in $\R^{k_{z''}}$. Choose $D_{z''} \in \Z_{>0}$ clearing the denominators of $\gamma_{z''}(b_\ell)$ and $b_\ell^\top a_{z''}$ for $1\le\ell\le k_{z''}$, and set $\mu_\ell := D_{z''} b_\ell^\top (\bar{p}_0 - a_{z''}) \in \Z$ and $\nu_\ell := D_{z''} b_\ell^\top w \in \Z$. Pick indices $1 \le i < j \le k_{z''}$ with $\Delta_{z''} := \mu_i \nu_j - \mu_j \nu_i \in \Z \setminus \{0\}$, and set $M_{z''} := |\Delta_{z''}|$.
+\end{enumerate}
+
+With $\delta(b)=D_{z''}(b^\top z'-\gamma_{z''}(b))$, Table~\ref{tab:slice-types} lists the identities obtained from~\eqref{eq:motion} in Cases~2 and~3. For the chosen basis vectors, $\delta(b)$ is an integer.
+
+\begin{table}[!ht]
+\centering
+\caption{Clearing the apex weight $w_0$ in a slice at height $z''$. The last column implies $M_{z''}w_0\in\Z$ for every lattice point in that slice.}
+\label{tab:slice-types}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Slice & Modulus $M_{z''}$ & Identity \\
+\midrule
+1 & $z''\in Z_{\mathrm{tr}}$ & $\den(\lambda_0(z''))$ & $w_0=\lambda_0(z'')$ \\
+2 & $z''\in Z_\perp$ & $|D_{z''}\, b^\top(\bar p_0-a_{z''})|$ & $\delta(b)=w_0\Delta_{z''}$ \\
+3 & $z''\in Z_{\not\perp}$ & $|\mu_i\nu_j-\mu_j\nu_i|$ & $\nu_j\delta(b_i)-\nu_i\delta(b_j)=w_0\Delta_{z''}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Line closure]\label{thm:step7}
+Let $M := \prod_{z'' \in Z} M_{z''} \in \Z_{>0}$, $p_0 := (\bar{p}_0, 0) \in \Obs(X)$, and $v := (M w, 0) \in \Z^d \setminus \{0\}$. Then $p_0 + k v \in \Obs(X)$ for every $k \in \Z$.
+\end{theorem}
+
+\begin{proof}
+Fix $k \in \Z$ and put $y_k := (\bar{p}_0 + k M w, 0)$.
+
+\emph{Step 1. The moving apex stays outside $X$.}
+If $y_k$ belonged to $X$, it would have two representations with apex weights $0$ and $1$ in the slice at height $0$. In Case~1 the weight is constant. In the other cases, $y_k\in X$ would imply
+\[
+  \Phi_0(\bar p_0-a_0)=-kM\Phi_0(w)
+\]
+by~\eqref{eq:rel-identity} and $\gamma_0(b)=b^\top a_0$. In Case~2 the right-hand side vanishes. In Case~3 it is a multiple of $\Phi_0(w)$. Both conclusions put $\bar p_0$ in the excluded subspace $H_0$.
+
+\emph{Step 2. The apex weight has a common denominator.}
+Let $z=(z',z'')\in\conv(X\cup\{y_k\})\cap\Z^d$. Write $z=w_0y_k+\sum_{x\in X}w_x x$ with weights in $\Lambda(z'')$. In Case~1, $M_{z''}w_0$ is an integer by definition. In Case~2, equation~\eqref{eq:motion} gives $\delta(b)=w_0\Delta_{z''}$. In Case~3 it gives
+\[
+ \delta(b_i)=w_0(\mu_i+kM\nu_i),\qquad
+ \delta(b_j)=w_0(\mu_j+kM\nu_j).
+\]
+Multiplying by $\nu_j$ and $\nu_i$, respectively, and subtracting cancels the term containing $k$. The left-hand side is integral, so $w_0\Delta_{z''}\in\Z$. In every case $M_{z''}w_0\in\Z$. Since $M_{z''}$ divides $M$, the same integer $M$ works for every slice and every $k$.
+
+\emph{Step 3. Translate back to the base observer.} Let $n := M w_0 \in \Z$ and define the lattice point $z_{\mathrm{shift}} := (z' - k n w,\, z'') \in \Z^d$. Since
+\[
+  w_0 \bar{p}_0 + \sum_{x \in X} w_x x' = z' - w_0 k M w = z' - k n w,
+\]
+we have $z_{\mathrm{shift}} \in \conv(X \cup \{p_0\}) \cap \Z^d = X \cup \{p_0\}$ because $p_0 \in \Obs(X)$.
+At the base apex, the weight is uniquely determined by the point it represents. Indeed, in Case~1 it is constant on the whole slice. In Cases~2 and~3, $\Phi_{z''}(\bar p_0-a_{z''})\ne0$ by the choice of $\bar p_0$. Hence some basis vector $b$ gives $b^\top(\bar p_0-a_{z''})\ne0$, and~\eqref{eq:motion} at $t=0$ determines $w_0$ uniquely.
+
+If $z_{\mathrm{shift}}\in X$, it has a representation of weight $0$, so $w_0=0$ and $z=z_{\mathrm{shift}}$. If $z_{\mathrm{shift}}=p_0$, it has a representation of weight $1$, so $w_0=1$ and $z=y_k$. Thus $y_k$ is an observer for every $k\in\Z$ (Figure~\ref{fig:shift}).
+
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[xscale=0.8, yscale=1.25]
+  \draw[-{Stealth[length=5pt]}] (-0.8,0) -- (10.6,0) node[right] {$A$};
+  \foreach \x in {0,...,10} \foreach \y in {0,1,2} \node[lat] at (\x,\y) {};
+  \draw[densely dashed] (1,2) -- (3,0);
+  \draw[densely dashed] (1,2) -- (9,0);
+  \node[setpt] at (1,2) {};
+  \node[above] at (1,2.05) {$\bar x \in \conv(X)$};
+  \node[apex] at (3,0) {};
+  \node[below] at (3,-0.08) {$p_0$};
+  \node[apex] at (9,0) {};
+  \node[below] at (9,-0.08) {$y_k = p_0 + kv$};
+  \node[obs] at (5,1) {};
+  \node[obs] at (2,1) {};
+  \node[above right] at (5,1) {$z$};
+  \node[left] at (1.85,1) {$z_{\mathrm{shift}}$};
+  \draw[-{Stealth[length=5pt]}, thick] (4.8,0.72) -- (2.55,0.72);
+  \node[below] at (4.05,0.68) {$-kn(w,0)$};
+\end{tikzpicture}
+\caption{The translation in Step~3. The two segments share the point $\bar x$. Moving the apex from $y_k$ back to $p_0$ moves a point of weight $w_0$ by $-k(Mw_0)(w,0)$. The intermediate weight $1/2$ shown here illustrates the construction. Under the theorem's hypotheses, uniqueness at the base apex rules out such a weight for a lattice point.}
+\label{fig:shift}
+\end{figure}
+
+This completes the proof of Theorem~\ref{thm:arith-line}.
+
+\section{Deciding rays and the answer to Question 22}\label{sec:ray}
+
+Here the direction $v$ is part of the input. Its decomposition below is independent of the choices in Section~\ref{sec:arith-proof}. Let $X \subseteq \Z^d$ be a finite lattice-convex set, $p_0 \in \Z^d \setminus X$, and $v \in \Z^d \setminus \{0\}$. Write $v = M w$ with $M := \gcd(v_1, \dots, v_d) \in \Z_{>0}$ and $w \in \Z^d$ primitive, and choose, by a Hermite normal form computation, $G \in \mathrm{GL}_d(\Z)$ with $G w = e_1$. Replacing $X, p_0, v$ by $GX, Gp_0, Gv = M e_1$, we may assume $v = M e_1$. We write $x = (x_1, x'') \in \Z \times \Z^{d-1}$, $\pi(x) := x''$, and $p_0 = (a_0, c)$, so that $p_0 + k v = (a_0 + k M, c)$. For $z'' \in \Z^{d-1}$ let
+\[
+  \Lambda(z'') := \Bigl\{ (w_0, (w_x)_{x \in X}) \in \R_{\ge 0}^{1 + |X|} : w_0 + \sum_{x \in X} w_x = 1,\ w_0 c + \sum_{x \in X} w_x x'' = z'' \Bigr\},
+\]
+the analogue of the weight polytope of Section~\ref{sec:arith-proof} for the apex $p_0 + k v$, whose projection $c$ does not depend on $k$. The finite set $Z := \conv(\pi(X) \cup \{c\}) \cap \Z^{d-1}$ consists of those $z'' \in \Z^{d-1}$ with $\Lambda(z'') \neq \emptyset$, and for $z'' \in Z$ the fiber of $\conv(X \cup \{p_0 + k v\})$ over $z''$ is the interval
+\begin{equation}\label{eq:fiber}
+  F_{z''}(k) := \Bigl\{ w_0 (a_0 + k M) + \sum_{x \in X} w_x x_1 : (w_0, (w_x)_x) \in \Lambda(z'') \Bigr\}.
+\end{equation}
+Thus the lattice points of $\conv(X \cup \{p_0 + k v\})$ are the points $(x_1, z'')$ with $z'' \in Z$ and $x_1 \in F_{z''}(k) \cap \Z$. Let $\lambda_{\min}(z'')$ and $\lambda_{\max}(z'')$ be the minimum and the maximum of $w_0$ on $\Lambda(z'')$, and let $X_{z''} := \{x_1 \in \Z : (x_1, z'') \in X\}$. For $d=1$ the projection space $\R^0$ has one point, so the same description gives a single interval. For $X=\emptyset$ the only feasible weight is $w_0=1$.
+
+\begin{algo}[Ray test]\label{alg:ray}
+\emph{Input.} $X$, $p_0 = (a_0, c)$, and $v = M e_1$ as above. \emph{Output.} Whether $p_0 + k v \in \Obs(X)$ for all $k \in \Z_{\ge 0}$.
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+  \item If some $x \in X$ satisfies $x'' = c$, $x_1 \ge a_0$, and $M \mid x_1 - a_0$, return \textsc{false}.
+  \item Compute $Z$ by enumerating the lattice points of a bounding box of $\pi(X) \cup \{c\}$ and testing feasibility of $\Lambda(z'')$, and compute $\lambda_{\min}(z'')$ and $\lambda_{\max}(z'')$ for $z'' \in Z$ by exact rational linear programming.
+  \item If $\lambda_{\min}(z'') < \lambda_{\max}(z'')$ for some $z'' \in Z$, return \textsc{false}.
+  \item Otherwise $w_0$ takes a constant value $\lambda_0(z'')$ on $\Lambda(z'')$. Compute
+  \[
+    L(z'') := \min_{\Lambda(z'')} \sum_{x \in X} w_x x_1, \qquad U(z'') := \max_{\Lambda(z'')} \sum_{x \in X} w_x x_1,
+  \]
+  so that $F_{z''}(k) = \lambda_0(z'')(a_0 + k M) + [L(z''), U(z'')]$. For each $z'' \in Z \setminus \{c\}$:
+  \begin{enumerate}[label=(\alph*)]
+    \item if $\lambda_0(z'') = 0$, check that $(x_1, z'') \in X$ for every integer $x_1 \in [L(z''), U(z'')]$;
+    \item if $\lambda_0(z'') > 0$, let $q := \den(\lambda_0(z'') M)$ and check that $F_{z''}(k) \cap \Z = \emptyset$ for $k = 0, 1, \dots, q - 1$.
+  \end{enumerate}
+  Return \textsc{true} if all checks succeed, and \textsc{false} otherwise.
+\end{enumerate}
+\end{algo}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \begin{scope}
+    \foreach \j in {0,...,4} {\draw[black!15] (-0.3,\j) -- (6.4,\j); \node[left, font=\scriptsize] at (-0.3,\j) {$\j$};}
+    \draw[-{Stealth[length=4pt]}] (-0.3,-0.5) -- (6.7,-0.5) node[right] {$k$};
+    \foreach \k in {0,...,6} \node[below, font=\scriptsize] at (\k,-0.5) {$\k$};
+    \draw[densely dotted] (0,0.3) -- (6,0.3);
+    \draw[densely dotted] (0,0.6) -- (6,3.6);
+    \foreach \k in {0,...,6} \draw[line width=2.2pt, black!55] (\k,0.3) -- (\k,{0.5*\k+0.6});
+    \foreach \k/\j in {1/1,2/1,3/1,3/2,4/1,4/2,5/1,5/2,5/3,6/1,6/2,6/3} \node[obs, minimum size=3.8pt] at (\k,\j) {};
+    \node[left] at (-0.9,2) {$x_1$};
+    \node at (3,-1.6) {(a) $\lambda_{\min}(z'') < \lambda_{\max}(z'')$};
+  \end{scope}
+  \begin{scope}[shift={(9.5,0)}]
+    \foreach \j in {0,...,4} {\draw[black!15] (-0.3,\j) -- (6.4,\j); \node[left, font=\scriptsize] at (-0.3,\j) {$\j$};}
+    \draw[-{Stealth[length=4pt]}] (-0.3,-0.5) -- (6.7,-0.5) node[right] {$k$};
+    \foreach \k in {0,...,6} \node[below, font=\scriptsize] at (\k,-0.5) {$\k$};
+    \draw[densely dotted] (0,0.1) -- (6,3.1);
+    \draw[densely dotted] (0,0.4) -- (6,3.4);
+    \foreach \k in {0,...,6} \draw[line width=2.2pt, black!55] (\k,{0.5*\k+0.1}) -- (\k,{0.5*\k+0.4});
+    \node[left] at (-0.9,2) {$x_1$};
+    \node at (3,-1.6) {(b) $w_0 \equiv \lambda_0(z'')$, $\lambda_0(z'') M = \frac12$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The fiber $F_{z''}(k)$ over one point $z''$ for $k = 0, \dots, 6$ (vertical segments; horizontal lines are integer values of $x_1$), schematically. (a)~If $w_0$ is not constant on $\Lambda(z'')$, the fiber grows linearly and eventually contains more than $|X| + 1$ integers (dots). (b)~If $w_0$ is constant, the fiber moves with speed $\lambda_0(z'') M$, so $F_{z''}(k + q) = F_{z''}(k) + \lambda_0(z'') M q$ with $\lambda_0(z'') M q \in \Z$, here with $q = 2$; in this example no fiber contains an integer.}
+\label{fig:fibers}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ray-decide}]
+Every step of Algorithm~\ref{alg:ray} is a finite computation in exact rational arithmetic, and we show that its output is correct. By definition, $p_0 + k v \in \Obs(X)$ if and only if $p_0 + k v \notin X$ and every point $(x_1, z'')$ with $z'' \in Z$ and $x_1 \in F_{z''}(k) \cap \Z$ belongs to $X \cup \{p_0 + k v\}$. Step~1 returns \textsc{false} exactly when $p_0 + k v \in X$ for some $k \ge 0$.
+
+\emph{Step 3.} Suppose that $\lambda_{\min}(z'') < \lambda_{\max}(z'')$, and fix weight vectors attaining these values. Evaluating~\eqref{eq:fiber} at these two vectors shows that $F_{z''}(k)$ has length at least $(\lambda_{\max}(z'') - \lambda_{\min}(z''))(a_0 + k M) - C_{z''}$ with $C_{z''}$ independent of $k$. Hence for large $k$ the interval $F_{z''}(k)$ contains at least $|X| + 2$ integers $x_1$, and some lattice point $(x_1, z'')$ of $\conv(X \cup \{p_0 + k v\})$ lies outside $X \cup \{p_0 + k v\}$; thus $p_0 + k v \notin \Obs(X)$, and \textsc{false} is correct (Figure~\ref{fig:fibers}(a)).
+
+\emph{Step 4.} Suppose now that $w_0$ is constant on each $\Lambda(z'')$. If $X_{z''}\ne\emptyset$, a weight vector concentrated on one of its points gives $\lambda_0(z'')=0$. In contrast, the apex itself gives $\lambda_0(c)=1$. All other weights above $c$ therefore vanish, so $F_c(k)=\{a_0+kM\}$ needs no further check.
+
+For $z''\ne c$ there are two possibilities. When $\lambda_0(z'')=0$, the interval is fixed and every integer in it must belong to $X_{z''}$. This is test~(a). When $\lambda_0(z'')>0$, the set $X_{z''}$ is empty, so the interval must avoid all integers. With $q=\den(\lambda_0(z'')M)$ we have
+\[
+ F_{z''}(k+q)=F_{z''}(k)+q\lambda_0(z'')M.
+\]
+The translation is integral. Thus intersecting $\Z$ is periodic in $k$ even though the interval itself moves. Test~(b) checks exactly one period (Figure~\ref{fig:fibers}(b)).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q22-decidable}]
+If $X = \emptyset$, then $\Obs(X) = \Z^d$ and $(p_0, v) = (0, e_1)$ is a witness. Let $X \neq \emptyset$. We run the following two procedures alternately, one step at a time.
+
+\emph{Procedure~1.} Following Averkov and Schymura~\cite[Algorithm~1]{AverkovSchymura2022}, and proving its correctness below without further assumptions on $X$, keep a list $\mathcal O$ of observers, initially empty, and put
+\[
+ C_q=q+\operatorname{cone}(q-X),\qquad
+ \mathcal S=X\cup\bigcup_{q\in\mathcal O}(C_q\cap\Z^d).
+\]
+All these cones are rational polyhedra. Hence Presburger arithmetic decides whether $\Z^d\setminus\mathcal S$ is empty. If so, return $\mathcal O$. Otherwise choose a lattice point $y$ outside $\mathcal S$. For $q\in\Z^d\setminus X$ we have
+\[
+ y\in C_q\quad\Longleftrightarrow\quad q\in\conv(X\cup\{y\}).
+\]
+To see this, let $q=\lambda y+\sum_{x\in X}\alpha_x x$ be a convex combination. Since $q\notin\conv(X)$, we have $\lambda>0$, and
+\[
+ y=q+\sum_{x\in X}(\alpha_x/\lambda)(q-x).
+\]
+Conversely, given nonnegative coefficients $\beta_x$ in this cone representation, set $\lambda=1/(1+\sum_x\beta_x)$ and $\alpha_x=\lambda\beta_x$.
+
+If $y$ is not an observer, find $p\in\conv(X\cup\{y\})\cap\Z^d$ outside $X\cup\{y\}$ by enumeration in a bounding box. Then $p\notin\mathcal S$, since $p\in C_q$ for a listed observer would imply $q\in\conv(X\cup\{p\})\subseteq\conv(X\cup\{y\})$ and thus $y\in C_q$. Replace $y$ by $p$ and repeat. The number of lattice points in the hull decreases strictly, since the old $y$ was an extreme point and is lost. This produces a new observer after finitely many replacements. Append it to $\mathcal O$ and update $\mathcal S$.
+
+Each cone $C_q$ contains only one observer, namely $q$. For $y\in(C_q\cap\Z^d)\setminus\{q\}$ the equivalence gives
+\[
+   q\in\conv(X\cup\{y\})\setminus(X\cup\{y\}),
+\]
+so $y\notin\Obs(X)$. Thus the list contains exactly the observers covered by $\mathcal S$. Each iteration adds a distinct observer, so the procedure terminates precisely when $\Obs(X)$ is finite, returning the complete list.
+
+\emph{Procedure~2.} Enumerate all pairs $(p_0, v) \in (\Z^d \setminus X) \times (\Z^d \setminus \{0\})$, apply the procedure of Theorem~\ref{thm:ray-decide} (the normalization at the beginning of this section followed by Algorithm~\ref{alg:ray}) to each of them, and stop with output $(p_0, v)$ as soon as it returns \textsc{true}. By Theorem~\ref{thm:arith-line}, this procedure stops if and only if $\Obs(X)$ is infinite.
+
+Exactly one of the two procedures stops, and its output answers the question.
+\end{proof}
+
+\section{A four-dimensional example of lattice width two}\label{sec:2delta4}
+
+In dimension three, every full-dimensional finite lattice-convex set of width at least two has finitely many observers~\cite[Thm.~4.7]{AverkovSchymura2022}. In dimension four the following example attains $w^\infty(4)=2$ and has infinitely many observers.
+
+\begin{proposition}\label{prop:2delta4}
+The $15$-point lattice-convex set $2\Delta_4 = \{x \in \Z_{\ge 0}^4 : x_1 + x_2 + x_3 + x_4 \le 2\} \subseteq \Z^4$ has lattice width $w(2\Delta_4) = 2$ and satisfies $(k, 1, 1, 1) \in \Obs(2\Delta_4)$ for every $k \in \Z$. In particular, $\Obs(2\Delta_4)$ is infinite.
+\end{proposition}
+
+\begin{proof}
+The set $2\Delta_4$ is the set of integer points of the simplex $\{x \in \R_{\ge 0}^4 : x_1 + x_2 + x_3 + x_4 \le 2\}$ and hence lattice-convex. There is one point of coordinate sum zero, four of sum one and ten of sum two. The lattice width is $2$: in direction $e_1$ the width is $2$, and for every $u \in \Z^4 \setminus \{0\}$ some $u_i \neq 0$, so the points $0, 2e_i \in 2\Delta_4$ give $w(2\Delta_4, u) \ge 2|u_i| \ge 2$. \par The point $y_k := (k, 1, 1, 1)$ lies outside $2\Delta_4$ since $y_{k,2} + y_{k,3} + y_{k,4} = 3 > 2$. Let $z \in \conv(2\Delta_4 \cup \{y_k\}) \cap \Z^4$, and write $z = w_0 y_k + \sum_{x \in 2\Delta_4} w_x x$ with $w_0, w_x \ge 0$ and $w_0 + \sum_x w_x = 1$. If $w_0 = 0$, then $z \in \conv(2\Delta_4) \cap \Z^4 = 2\Delta_4$. If $w_0 > 0$, then for each $i \in \{2, 3, 4\}$ we have $z_i = w_0 + \sum_x w_x x_i \ge w_0 > 0$; since $z_i \in \Z$, this forces $z_i \ge 1$ for $i \in \{2, 3, 4\}$, so $z_2 + z_3 + z_4 \ge 3$. On the other hand, $x_2 + x_3 + x_4 \le 2$ for every $x \in 2\Delta_4$, so
+\[
+  3 \le z_2 + z_3 + z_4 = 3 w_0 + \sum_{x \in 2\Delta_4} w_x (x_2 + x_3 + x_4) \le 3 w_0 + 2(1 - w_0) = 2 + w_0,
+\]
+forcing $w_0 = 1$, $w_x = 0$ for all $x \in 2\Delta_4$, and hence $z = y_k$.
+\end{proof}
+
+\section{Formal verification and computation}\label{sec:formalization}
+
+\subsection{The verified result}
+
+The Lean development proves the three main theorems and Proposition~\ref{prop:2delta4}. The geometric proof supplies existence results, including the flatness estimate. The executable algorithm searches for certificates using only the given points in their ambient dimension. It requires no flatness constant or prior choice of a subspace.
+
+The function \texttt{AHSQ22.Effective.run} takes a finite set of integer vectors. It returns \texttt{none} exactly when $X$ fails the lattice-convexity test. For lattice-convex $X$, the two possible outputs are characterized below. Here $O$ ranges over finite subsets of $\Z^d$.
+\begin{align*}
+  \Obs(X)\text{ is finite}
+  &\iff \exists O,\quad \operatorname{run}(X)=\operatorname{some}(\operatorname{inl} O)
+           \ \land\ O=\Obs(X),\\
+  \Obs(X)\text{ is infinite}
+  &\iff \exists p_0,v,\quad \operatorname{run}(X)=\operatorname{some}(\operatorname{inr}(p_0,v))\\
+  &\hspace{35mm}{}\land\ v\ne 0
+        \ \land\ p_0+\Z_{\ge 0}v\subseteq\Obs(X).
+\end{align*}
+The returned pair need only certify a ray. Theorem~\ref{thm:arith-line} gives the existence of a line independently. Table~\ref{tab:lean-modules} lists the main declarations. For Theorem~\ref{thm:ray-decide} the formalized procedure is the search of Section~\ref{sec:search}. The linear-programming steps of Algorithm~\ref{alg:ray} are not formalized; \texttt{ahs\_q22\_ray\_test} states the geometric criterion on which they rest.
+
+\begin{table}[tbp]
+\caption{Principal declarations in the Lean development. Names are relative to \texttt{AHSQ22}, with \texttt{E} denoting the subnamespace \texttt{Effective}.}
+\label{tab:lean-modules}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.221\linewidth}>{\raggedright\arraybackslash\ttfamily}p{.374\linewidth}>{\raggedright\arraybackslash}p{.358\linewidth}@{}}
+\toprule
+\textbf{Result} & \textnormal{\textbf{Lean declarations}} & \textbf{Conclusion}\\
+\midrule
+Theorem~\ref{thm:arith-line} &
+khinchin\_flatness\newline arith\_line\_of\_infinite\_obs\newline ahs\_q22\_theorem\_1\_1 &
+Flatness and the equivalence of infinitude with the existence of a line or a ray.\\
+\addlinespace
+Theorem~\ref{thm:ray-decide} &
+ray\_normalize\newline ahs\_q22\_ray\_test\newline E.ticket\_exact\newline E.rayDecision\_iff &
+Normalization, the geometric ray criterion, and its terminating decision procedure.\\
+\addlinespace
+Theorem~\ref{thm:q22-decidable}\newline Termination &
+ahs\_q22\_certificates\newline E.covers\_iff\newline E.stage\_stops\newline E.ahs\_q22\_decision &
+Lattice coverage, termination of the search, and correctness of the returned witness.\\
+\addlinespace
+Theorem~\ref{thm:q22-decidable}\newline Output &
+E.run\_spec\newline E.ahs\_q22\_all\_dims\newline E.finiteDecision\_iff &
+Input validation, both output equivalences, and the Boolean finiteness test.\\
+\addlinespace
+Proposition~\ref{prop:2delta4} &
+twoDelta4\_arith\_line\newline E.width\_twoDelta4\newline E.example\_4d &
+The 15-point set has width two and a line of observers. The proof guarantees a ray as output.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact tests on the lattice}
+
+The implementation replaces calls to optimization routines by a decision procedure for the mixed systems arising in the proof. Fourier--Motzkin elimination removes the real variables. Combining a lower and an upper bound gives a strict inequality if either bound is strict. After multiplication by a positive common denominator, each remaining form $f$ has integer coefficients, so on the lattice the strict test $f>0$ becomes $f-1\ge 0$.
+
+To check a Boolean combination of inequalities with integral affine forms $b+Ax$, read signed binary digits $e\in\{-1,0,1\}^d$ starting at the least significant position. The vector of carries starts at $c=b$ and is updated componentwise by
+\[
+   c'=\left\lfloor\frac{c+Ae}{2}\right\rfloor.
+\]
+For any integer continuation $x$, each coordinate of $c'+Ax$ is nonnegative exactly when the corresponding coordinate of $c+A(e+2x)$ is nonnegative. The bound $|c_i|\le |b_i|+\sum_j|A_{ij}|$ is invariant under the update. Hence only finitely many states are reachable. Every integer vector has a finite signed expansion, and every reachable state comes from a finite word. Testing the formula with continuation zero in every reachable state therefore decides whether it holds on the entire lattice.
+
+\subsection{From the ray criterion to executable search}\label{sec:search}
+
+Algorithm~\ref{alg:ray} finds the apex weights by normalizing $v$ and solving rational linear programs. The executable Lean procedure tests a proposed common denominator directly in the original coordinates. Fix $v\ne0$ and a lattice-convex input $X$. For a positive integer $D$, impose two conditions.
+\emph{Denominator condition.} Consider all representations
+\[
+ z=a p_0+\sum_{x\in X} w_x x+t v,\qquad
+ z\in\Z^d,\quad t\in\R,\quad
+ a,w_x\ge 0,\quad a+\sum_{x\in X} w_x=1 .
+\]
+Require $Da\in\Z$ for every such representation. Here $t$ can be any real number. A violation is witnessed by a representation and an integer $j$ with $j<Da<j+1$.
+
+\emph{Endpoint condition.} For each integer $0\le r<D$, replace $p_0$ by $p_0+rv$ and set $t=0$. Require every resulting representation of a lattice point to have $a\in\{0,1\}$. Both conditions can be checked by the elimination procedure above.
+
+Assume the two conditions hold. Write $k=r+Dq$ with $0\le r<D$. A lattice point in the hull at $k$ with apex weight $a$ satisfies the first test with $t=ak$, so $Da$ is integral. This point translates by $-q(Da)v$ to a lattice point in the hull at $r$ with the same weight. Hence $a=0$ or $a=1$. Lattice convexity then puts the original point in $X$ or at the apex. If the apex itself belonged to $X$, assigning weight $1/2$ to it as the apex and $1/2$ to the same point of $X$ would contradict the endpoint condition after translation.
+
+Conversely, for a ray of observers, normalization makes $tv$ affect only the first coordinate. On each of the finitely many projected lattice fibers the weight $a$ has a unique rational value by the constant-slope criterion. A common denominator therefore passes the first test. For the second, every lattice point in the hull is in $X$ or is the apex. It has a representation with weight $0$ or $1$, respectively, and uniqueness forces that weight in every representation.
+
+At stage $k$ the ray procedure tests whether $p_0+kv$ fails to be an observer and, if $k>0$, whether $D=k$ passes both tests. An invalid ray eventually gives a counterexample, and a valid ray eventually supplies a denominator. This search decides the same property as normalization followed by Algorithm~\ref{alg:ray}.
+
+\subsection{Finite output and termination}
+
+At radius $n$ form $O_n=\Obs(X)\cap[-n,n]^d$ by testing the lattice points in the box. Return $O_n$ if
+\[
+   \Z^d\ \subseteq\ X\ \cup\
+       \bigcup_{q\in O_n} \bigl(q+\operatorname{cone}\{q-x:x\in X\}\bigr).
+\]
+The covering criterion ensures that no observer is missing. When $\Obs(X)$ is finite, a finite covering family of observers exists and eventually lies in the box. If coverage fails, the procedure searches the finitely many pairs $(p_0,v)$ in the box with $v\ne 0$. When $\Obs(X)$ is infinite, Theorem~\ref{thm:arith-line} supplies a ray whose two defining vectors eventually lie in a common box. Each stage terminates. The termination proof justifies using \texttt{Nat.find} on these executable predicates.
+
+For example, take $d=1$ and $X=\{0\}$. A point $y\ne 0$ is an observer precisely when the segment from $0$ to $y$ has no interior lattice point. Hence $O_0=\emptyset$ and $O_1=\{-1,1\}$. At radius one the two cones are $(-\infty,-1]$ and $[1,\infty)$, which together with $X$ cover the lattice. The algorithm returns the complete set. For the empty input in the same dimension, every lattice point is an observer. Each cone has only its apex, so coverage always fails. The box of radius one already contains $p_0=0$, $v=1$, a valid witness of infinitude.
+
+\subsection{Proof checks and examples}
+
+We combined the 19 proof modules into a single file, retaining their proof bodies and importing only Mathlib modules. Lean~4.35.0 compiled the file with warnings treated as errors, and \texttt{leanchecker} replayed it in the Lean kernel. Across 52 selected declarations, the axiom reports used only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Three external checkers, \texttt{nanoda}, \texttt{con-leche} and \texttt{con-ron}, accepted the exported declarations and their dependencies. The axiom \texttt{Classical.choice} enters through Mathlib and through proofs. The function \texttt{run} and the tests it calls are ordinary computable definitions, and Lean compiles and evaluates them in the examples below. The accompanying records identify each tool and each declaration.
+
+Two further checks address the correspondence between the formal statements and the question. First, \texttt{PaperStatements.lean} defines observers using Mathlib's real convex hull and proves equality with the set used by the algorithm. It verifies both outputs in Theorem~\ref{thm:q22-decidable} and the specific line in Proposition~\ref{prop:2delta4}. Second, \texttt{ScopeCheck.lean} expresses insertion as union with a singleton and states the decision theorem for each fixed $d\ge4$. The hypothesis $d\ge4$ only mirrors the question and is not used. The Lean statement \texttt{paper11} of Theorem~\ref{thm:arith-line} assumes only that $X$ is finite. Both files passed kernel replay and the same three external checks.
+
+Five executable tests in dimension one check the finite and infinite branches, the rejection of $X=\{0,2\}$, and two proposed rays with opposite answers. Separately, a Python implementation of Algorithm~\ref{alg:ray} tested 11 rays on eight sets in dimensions three through six using exact rational arithmetic. A determinant calculation enumerated the lattice points in the first three hulls of each positive example and found an extra lattice point in a failing hull of each negative example. For instance, in Figure~\ref{fig:delta3} the ray $(1+2k,-2,2)$ passes, whereas $(k,-2,2)$ fails at $k=0$ because the hull contains $(0,-1,1)$. These computations illustrate the results. None is a premise of the proofs.
+
+\section{Concluding remarks}\label{sec:concluding}
+
+\begin{enumerate}[label=\arabic*.]
+\item In the finite case, Theorem~\ref{thm:q22-decidable} provides the observer set that Averkov and Schymura use to compute $\rc(X)=\rc_{\Q}(X)$ when $\Obs(X)$ is finite~\cite[Algorithm~1]{AverkovSchymura2022}. In the infinite case, a single ray need not describe all the observers. Our method does not decide the general computability question for $\rc_{\Q}(X)$ posed in Question~21 of~\cite{AverkovHojnySchymura2023}.
+\item The proof establishes termination without a quantitative running-time estimate. Can one bound the size of a witness $(p_0,v)$ directly in terms of the input, before running the decision algorithm?
+\item For full-dimensional sets of width one in dimension three whose width directions all have type $(2,1)$ or $(2,2)$, Averkov and Schymura cover the observers by a finite set and finitely many lattice lines~\cite[Lemma~6.4]{AverkovSchymura2022}. The type records the dimensions of the two opposite supporting faces. Theorem~\ref{thm:arith-line} guarantees a line \emph{inside} every infinite observer set. Figure~\ref{fig:delta3} shows that a specified lattice line may require a non-primitive step. Can one always find some line of observers with a primitive step?
+\end{enumerate}
+
+\clearpage
+\section*{Declarations}
+
+\subsection*{Data and code availability}
+The companion archive contains the \LaTeX{} source with all four figures, the 19 Lean modules, the combined proof, both statement checks, and the numerical examples. It pins Lean~4.35.0 and Mathlib commit \texttt{56a005855ea1} in \texttt{lake-manifest.json}. After fetching the Mathlib cache, run \texttt{lake build} in the source directory to check the combined proof and both statement files. The README explains how to reproduce the examples and the external checks.
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{Declaration of AI assistance}
+Anthropic Claude and Google Gemini assisted with proof exploration, formalization, computational tests, drafting, and checks of the arguments and references. OpenAI Codex assisted with the executable Lean development, verification scripts, and review and revision of the manuscript. Section~\ref{sec:formalization} explains the scope of the formal checks. The author takes responsibility for the content of the paper.
+
+\begin{thebibliography}{10}
+
+\bibitem{AverkovHojnySchymura2023}
+G.~Averkov, C.~Hojny, and M.~Schymura,
+\emph{Computational aspects of relaxation complexity: possibilities and limitations},
+Mathematical Programming \textbf{197} (2023), no.~2, 1173--1200.
+\href{https://doi.org/10.1007/s10107-021-01754-8}{\texttt{doi:10.1007/s10107-021-01754-8}} (arXiv:2105.12509).
+
+\bibitem{AverkovKruempelmannWeltge2017}
+G.~Averkov, J.~Kr\"umpelmann, and S.~Weltge,
+\href{https://doi.org/10.1287/moor.2016.0836}{\emph{Notions of maximality for integral lattice-free polyhedra: the case of dimension three}},
+Mathematics of Operations Research \textbf{42} (2017), no.~4, 1035--1062.
+
+\bibitem{AverkovSchymura2022}
+G.~Averkov and M.~Schymura,
+\emph{Complexity of linear relaxations in integer programming},
+Mathematical Programming \textbf{194} (2022), no.~1--2, 191--227.
+\href{https://doi.org/10.1007/s10107-021-01623-4}{\texttt{doi:10.1007/s10107-021-01623-4}} (arXiv:2003.07817).
+
+\bibitem{AverkovWagnerWeismantel2011}
+G.~Averkov, C.~Wagner, and R.~Weismantel,
+\href{https://doi.org/10.1287/moor.1110.0510}{\emph{Maximal lattice-free polyhedra: finiteness and an explicit description in dimension three}},
+Mathematics of Operations Research \textbf{36} (2011), no.~4, 721--742.
+
+\bibitem{BanaszczykLitvakPajorSzarek1999}
+W.~Banaszczyk, A.~E.~Litvak, A.~Pajor, and S.~J.~Szarek,
+\href{https://doi.org/10.1287/moor.24.3.728}{\emph{The flatness theorem for nonsymmetric convex bodies via the local theory of Banach spaces}},
+Mathematics of Operations Research \textbf{24} (1999), no.~3, 728--750.
+
+\bibitem{BlancoHaaseHofmannSantos2021}
+M.~Blanco, C.~Haase, J.~Hofmann, and F.~Santos,
+\emph{The finiteness threshold width of lattice polytopes},
+Transactions of the American Mathematical Society, Series~B \textbf{8} (2021), 399--419.
+\href{https://doi.org/10.1090/btran/62}{\texttt{doi:10.1090/btran/62}} (arXiv:1607.00798).
+
+\bibitem{KaibelWeltge2015}
+V.~Kaibel and S.~Weltge,
+\href{https://doi.org/10.1007/s10107-014-0855-0}{\emph{Lower bounds on the sizes of integer programs without additional variables}},
+Mathematical Programming \textbf{154} (2015), no.~1--2, 407--425.
+
+\bibitem{Khinchin1948}
+A.~Ya.~Khinchin,
+\href{https://www.mathnet.ru/eng/im3022}{\emph{A quantitative formulation of the approximation theory of Kronecker}},
+Izvestiya Akademii Nauk SSSR, Ser.\ Mat.\ \textbf{12} (1948), no.~2, 113--122 (in Russian).
+
+\bibitem{ReisRothvoss2023}
+V.~Reis and T.~Rothvoss,
+\href{https://doi.org/10.1109/FOCS57990.2023.00060}{\emph{The subspace flatness conjecture and faster integer programming}},
+in Proc.\ 64th IEEE Symposium on Foundations of Computer Science (FOCS 2023), 974--988.
+
+\bibitem{Weltge2015}
+S.~Weltge,
+\href{https://doi.org/10.25673/4350}{\emph{Sizes of Linear Descriptions in Combinatorial Optimization}},
+Ph.D.\ thesis, Otto-von-Guericke-Universit\"at Magdeburg, 2015.
+
+\end{thebibliography}
+
+\end{document}

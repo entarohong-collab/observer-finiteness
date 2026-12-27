@@ -1,0 +1,500 @@
+{
+  "verified": true,
+  "sources": {
+    "files": {
+      "AHS_Q22_Defs.lean": {
+        "sha256": "f0ef8f719931ed5c3a3e4e47bf110ff651a1afc3f8c13a4891752a70038ddf77",
+        "bytes": 20128,
+        "lines": 471
+      },
+      "AHS_Q22_Core.lean": {
+        "sha256": "438ff93e11da4fc690e0529e7bda7a042cfcc4e87b419eab21fe029615c4a4e9",
+        "bytes": 91220,
+        "lines": 1616
+      },
+      "AHS_Q22_RayDecide.lean": {
+        "sha256": "fe94f634098951f92a0b98226daf62eb9909e9a0f6ea60b1aee0574e87272cf2",
+        "bytes": 37952,
+        "lines": 677
+      },
+      "AHS_Q22_Main.lean": {
+        "sha256": "ec6b8f857a7e70fdb30a7aa34270dfca3f63d7d320042441dee7be104bd1422e",
+        "bytes": 4344,
+        "lines": 84
+      },
+      "Q22F_Basic.lean": {
+        "sha256": "d2603b829e5bf7b447db1e27d92b38294d6465d642151269eb185ab1858814f2",
+        "bytes": 862,
+        "lines": 23
+      },
+      "Q22F_Poly.lean": {
+        "sha256": "c64d93107b362c7e4b9e15494a92df1ca356a90b03989283fde6737d6d2a8f57",
+        "bytes": 13580,
+        "lines": 323
+      },
+      "Q22F_Unimod.lean": {
+        "sha256": "d3af42bcdd2e01bdefbd5400b4dd480b008ae4209653c016e5620f6a1fedfa33",
+        "bytes": 14125,
+        "lines": 327
+      },
+      "Q22F_Slice.lean": {
+        "sha256": "e610df0e99cc735cba337ac1f50679debefe0572938583c3f087a0686e56d1ab",
+        "bytes": 12841,
+        "lines": 318
+      },
+      "Q22F_Flat.lean": {
+        "sha256": "104e8f374ce670d6fc447729100ebf9f10fa40c3c54e369576db31b3dbf530e8",
+        "bytes": 23166,
+        "lines": 563
+      },
+      "Q22F_Final.lean": {
+        "sha256": "8fe4c135f41169c9738b578941c77e221bfbea63992cf1aa2173ebc760c5e9eb",
+        "bytes": 21815,
+        "lines": 439
+      },
+      "Q22K_Mink.lean": {
+        "sha256": "e711b36544c702a1da3ac7d1746e5bf6daf67a3e044795d5586fb1b0207a9bda",
+        "bytes": 4295,
+        "lines": 97
+      },
+      "Q22K_Simplex.lean": {
+        "sha256": "d924f4f169bf11d320264bc2c65f21c2f1433d56f03122f883bb67e221e11cc7",
+        "bytes": 7174,
+        "lines": 156
+      },
+      "Q22K_Flat.lean": {
+        "sha256": "ce3b31a82c71f8ff75a3560f963fd034cf74914e22e650409d1795c6334e8895",
+        "bytes": 26524,
+        "lines": 584
+      },
+      "Q22K_Final.lean": {
+        "sha256": "13a47a0723e07a3e9980eefabb09cd5fb26761a11c64ad9e497d0b2ee42d2ab5",
+        "bytes": 552,
+        "lines": 18
+      },
+      "Q22H_Cert.lean": {
+        "sha256": "e2968dd5235b58fdd2396ca8fda160021d1b813cffeef7dbf4cbbaf080569228",
+        "bytes": 12590,
+        "lines": 271
+      },
+      "Q22H_Ray.lean": {
+        "sha256": "132369eff590e6e7470c3d16daa0437f6360738eb9374bbdb35006bb80822682",
+        "bytes": 13402,
+        "lines": 278
+      },
+      "Q22H_Main.lean": {
+        "sha256": "611c19a49002fa98d2dcff8bba0443497290fb7db0122f253303539955104465",
+        "bytes": 10115,
+        "lines": 219
+      },
+      "AHS_Q22_All.lean": {
+        "sha256": "4d68d79c06cc17b1ac534fbf535571f4be5b1c2a4f3f27dbdc3f4a8dc23198f9",
+        "bytes": 346,
+        "lines": 10
+      },
+      "AHS_Q22_Effective.lean": {
+        "sha256": "9835b23d0bd50f7683425c04a9ea69bf6ef67321fed42339dd09e455b8ce5a37",
+        "bytes": 48534,
+        "lines": 1215
+      }
+    },
+    "combined_sha256": "c47e279efb95bf70882d8054e8ded556971dee85e67cc2eabd4ffb489103c680",
+    "roots": [
+      "AHSQ22.multi_point_flatness",
+      "AHSQ22.eta_inequality",
+      "AHSQ22.discrete_coset_finiteness",
+      "AHSQ22.exists_int_kernel_of_real_kernel",
+      "AHSQ22.step5_common_kernel_exists",
+      "AHSQ22.step7_arithmetic_line_closure",
+      "AHSQ22.growing_fiber_breaks_ray",
+      "AHSQ22.movingFiberClean_iff_forall_nat",
+      "AHSQ22.constant_slope_ray_iff",
+      "AHSQ22.twoDelta4_latticeConvex",
+      "AHSQ22.twoDelta4_arith_line",
+      "AHSQ22.twoDelta4_infinite_obs",
+      "AHSQ22.ahs_q22_theorem_A",
+      "AHSQ22.ahs_q22_ray_decidability_summary",
+      "AHSQ22.ahs_q22_width2_4d_witness",
+      "AHSQ22.khinchin_flatness",
+      "AHSQ22.polyR_subset_convexHull_rat",
+      "AHSQ22.core_arith",
+      "AHSQ22.arith_line_of_infinite_obs",
+      "AHSQ22.ahs_q22_theorem_1_1",
+      "AHSQ22.exists_constantFiberSpec",
+      "AHSQ22.ray_test_iff",
+      "AHSQ22.ray_normalize",
+      "AHSQ22.ahs_q22_ray_test",
+      "AHSQ22.obs_finite_iff_cert",
+      "AHSQ22.ahs_q22_certificates",
+      "AHSQ22.ahs_q22_dovetail",
+      "AHSQ22.Effective.Digits.test_iff",
+      "AHSQ22.Effective.eliminate_iff",
+      "AHSQ22.Effective.judge_iff",
+      "AHSQ22.Effective.cone_iff",
+      "AHSQ22.Effective.hull_iff",
+      "AHSQ22.Effective.convexCheck_iff",
+      "AHSQ22.Effective.obsCheck_iff",
+      "AHSQ22.Effective.covers_iff",
+      "AHSQ22.Effective.listCheck_iff",
+      "AHSQ22.Effective.gridCheck_iff",
+      "AHSQ22.Effective.ray_grid",
+      "AHSQ22.Effective.ticket_exact",
+      "AHSQ22.Effective.rayStops",
+      "AHSQ22.Effective.rayDecision_iff",
+      "AHSQ22.Effective.stage_sound",
+      "AHSQ22.Effective.stage_stops",
+      "AHSQ22.Effective.solve",
+      "AHSQ22.Effective.ahs_q22_decision",
+      "AHSQ22.Effective.finiteDecision_iff",
+      "AHSQ22.Effective.decideObservers",
+      "AHSQ22.Effective.run",
+      "AHSQ22.Effective.run_spec",
+      "AHSQ22.Effective.ahs_q22_all_dims",
+      "AHSQ22.Effective.width_twoDelta4",
+      "AHSQ22.Effective.example_4d"
+    ],
+    "imports": [
+      "import Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "import Mathlib.Algebra.BigOperators.Ring.Finset",
+      "import Mathlib.Basic.Real.Basic",
+      "import Mathlib.Data.Int.Basic",
+      "import Mathlib.Data.Finset.Card",
+      "import Mathlib.Data.Finset.Image",
+      "import Mathlib.Data.Set.Finite.Basic",
+      "import Mathlib.Data.Matrix.Basic",
+      "import Mathlib.Data.Matrix.Mul",
+      "import Mathlib.Tactic",
+      "import Mathlib.Analysis.InnerProductSpace.PiL2",
+      "import Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+      "import Mathlib.Topology.Compactness.Compact",
+      "import Mathlib.LinearAlgebra.Dimension.Finrank",
+      "import Mathlib.LinearAlgebra.Matrix.ToLin",
+      "import Mathlib.Data.Rat.Floor",
+      "import Mathlib.Analysis.Convex.KreinMilman",
+      "import Mathlib.Analysis.Convex.Topology",
+      "import Mathlib.MeasureTheory.Group.GeometryOfNumbers",
+      "import Mathlib.Algebra.Module.ZLattice.Basic",
+      "import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+      "import Mathlib.LinearAlgebra.Matrix.Adjugate",
+      "import Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "import Mathlib.LinearAlgebra.Basis.VectorSpace"
+    ]
+  },
+  "tools": {
+    "lean": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+    "leanchecker": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137",
+    "leanexport": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+    "nanoda_bin": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8",
+    "con-leche": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
+    "con-ron": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40"
+  },
+  "checks": {
+    "lean": {
+      "rc": 0,
+      "seconds": 54.83,
+      "log_sha256": "cdbac143248e6f8a2b4796887053053abf8587e0a10e46f26d733be72e385f27"
+    },
+    "leanchecker": {
+      "rc": 0,
+      "seconds": 55.33,
+      "log_sha256": "6e71bfdaaca790d07339da276220a1db1096a822b42891356a7a0490faffe564"
+    },
+    "leanexport": {
+      "rc": 0,
+      "seconds": 81.62,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nanoda": {
+      "rc": 0,
+      "seconds": 24.33,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-leche": {
+      "rc": 0,
+      "seconds": 12.2,
+      "log_sha256": "80ee5b8eca0a4b72a58a6c85afd1ca06f83fc37e95eb42ebeb5ad2df1f695830",
+      "accepted": 38454
+    },
+    "con-ron": {
+      "rc": 0,
+      "seconds": 8.22,
+      "log_sha256": "7c2e58c6a294285bf840fa1dbdaf6baeb210faa21009ef6d556b20507cc63e84",
+      "accepted": 38454
+    },
+    "examples": {
+      "rc": 0,
+      "seconds": 31.3,
+      "log_sha256": "d42af51c8de60324d640e912e6822525e011dc9f3f1fbc6ed279b4384edda616"
+    }
+  },
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "axioms": {
+    "AHSQ22.multi_point_flatness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.eta_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.discrete_coset_finiteness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.exists_int_kernel_of_real_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.step5_common_kernel_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.step7_arithmetic_line_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.growing_fiber_breaks_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.movingFiberClean_iff_forall_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.constant_slope_ray_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.twoDelta4_latticeConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.twoDelta4_arith_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.twoDelta4_infinite_obs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_theorem_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_ray_decidability_summary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_width2_4d_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.khinchin_flatness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.polyR_subset_convexHull_rat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.core_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.arith_line_of_infinite_obs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_theorem_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.exists_constantFiberSpec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ray_test_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ray_normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_ray_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.obs_finite_iff_cert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_certificates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.ahs_q22_dovetail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.Digits.test_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.eliminate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.judge_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.cone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.hull_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.convexCheck_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.obsCheck_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.covers_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.listCheck_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.gridCheck_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.ray_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.ticket_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.rayStops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.rayDecision_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.stage_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.stage_stops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.solve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.ahs_q22_decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.finiteDecision_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.decideObservers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.run_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.ahs_q22_all_dims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.width_twoDelta4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AHSQ22.Effective.example_4d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "olean_sha256": "d5fe44d647c696d10d13334afb4f0cf234b55180542befc5af2fb07c370dc6b2",
+  "export": {
+    "bytes": 245818359,
+    "sha256": "2d498ec4723f540912a683aae19f5b3f9dcbcb3620042dfb8cb59f2de5ddab42"
+  },
+  "examples_sha256": "a26d43b0ea0dad506e870f5623c2258759fc827bfc09b5eba72f30334f2e6b20",
+  "examples_actual": "a26d43b0ea0dad506e870f5623c2258759fc827bfc09b5eba72f30334f2e6b20"
+}
