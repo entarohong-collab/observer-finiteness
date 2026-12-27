@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PaperStatements",
+  "theorem_names": [
+    "PaperCheck.paper11",
+    "PaperCheck.paper12",
+    "PaperCheck.paper13",
+    "PaperCheck.question22",
+    "PaperCheck.paper51"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
