@@ -1,4 +1,9 @@
-import Q22F_Poly
+module
+
+public import Q22F_Poly
+
+@[expose] public section
+
 
 /-!
 # Slices of `conv(Y ∪ {(ȳ,0)})` and their relations (Section 3 of the paper)

@@ -1,6 +1,11 @@
-import AHS_Q22_Defs
-import AHS_Q22_Core
-import AHS_Q22_RayDecide
+module
+
+public import AHS_Q22_Defs
+public import AHS_Q22_Core
+public import AHS_Q22_RayDecide
+
+@[expose] public section
+
 
 namespace AHSQ22
 

@@ -1,5 +1,10 @@
-import AHS_Q22_Main
-import Q22H_Main
+module
+
+public import AHS_Q22_Main
+public import Q22H_Main
+
+@[expose] public section
+
 
 /-!
 # Entry point: all modules of the formalization

@@ -1,20 +1,40 @@
 name = "ObserverFiniteness"
 version = "1.0.0"
-defaultTargets = ["ScopeCheck"]
-
-[leanOptions]
-warningAsError = true
+defaultTargets = ["AHS_Q22_Complete", "PaperStatements", "ScopeCheck", "Examples", "Q22Sources", "Challenge"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
+# The proof development is built with warnings as errors.
 [[lean_lib]]
 name = "AHS_Q22_Complete"
+leanOptions = { warningAsError = true }
 
+# Solution module for Palomar's Comparator (see comparator.json).
 [[lean_lib]]
 name = "PaperStatements"
+leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "ScopeCheck"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Examples"
+leanOptions = { warningAsError = true }
+
+# The same development split into the nineteen source modules under lean/,
+# from which AHS_Q22_Complete.lean is assembled by assemble.py.
+[[lean_lib]]
+name = "Q22Sources"
+srcDir = "lean"
+roots = ["AHS_Q22_All", "AHS_Q22_Core", "AHS_Q22_Defs", "AHS_Q22_Effective", "AHS_Q22_Main", "AHS_Q22_RayDecide", "Q22F_Basic", "Q22F_Final", "Q22F_Flat", "Q22F_Poly", "Q22F_Slice", "Q22F_Unimod", "Q22H_Cert", "Q22H_Main", "Q22H_Ray", "Q22K_Final", "Q22K_Flat", "Q22K_Mink", "Q22K_Simplex"]
+leanOptions = { warningAsError = true }
+
+# Statement surface for Palomar. Its advertised theorems are deliberately
+# closed by `sorry`, so this library is not built with warnings as errors.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

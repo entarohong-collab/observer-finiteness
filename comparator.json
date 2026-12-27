@@ -2,11 +2,16 @@
   "challenge_module": "Challenge",
   "solution_module": "PaperStatements",
   "theorem_names": [
+    "PaperCheck.lc_iff",
     "PaperCheck.paper11",
     "PaperCheck.paper12",
     "PaperCheck.paper13",
     "PaperCheck.question22",
-    "PaperCheck.paper51"
+    "PaperCheck.paper51",
+    "AHSQ22.Effective.Digits.stable",
+    "AHSQ22.Effective.convexCheck_iff",
+    "AHSQ22.Effective.rayStops",
+    "AHSQ22.Effective.stage_stops"
   ],
   "definition_names": [],
   "permitted_axioms": [

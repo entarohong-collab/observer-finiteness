@@ -1,6 +1,11 @@
-import AHS_Q22_Defs
-import Mathlib.Data.Rat.Floor
-import Mathlib.Tactic
+module
+
+public import AHS_Q22_Defs
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Tactic
+
+@[expose] public section
+
 
 namespace AHSQ22
 

@@ -1,4 +1,9 @@
-import AHS_Q22_Complete
+module
+
+public import AHS_Q22_Complete
+
+@[expose] public section
+
 
 /-!
 # Check the statements of the paper against Mathlib's real convex hull

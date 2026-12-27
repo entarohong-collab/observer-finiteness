@@ -1,5 +1,10 @@
-import Q22F_Flat
-import Q22F_Unimod
+module
+
+public import Q22F_Flat
+public import Q22F_Unimod
+
+@[expose] public section
+
 
 /-!
 # Infinite observer sets contain arithmetic lines (Theorem 1.1, (i) ⇒ (ii))

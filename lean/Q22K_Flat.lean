@@ -1,6 +1,11 @@
-import Q22K_Simplex
-import Q22K_Mink
-import Q22F_Unimod
+module
+
+public import Q22K_Simplex
+public import Q22K_Mink
+public import Q22F_Unimod
+
+@[expose] public section
+
 
 /-!
 # Khinchin's flatness theorem (in the form `KhinchinFlatness`)

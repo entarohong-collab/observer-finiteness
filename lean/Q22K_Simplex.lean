@@ -1,7 +1,12 @@
-import Q22F_Slice
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import Q22F_Slice
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
+
 
 /-!
 # Maximal-determinant simplices of a finite point set

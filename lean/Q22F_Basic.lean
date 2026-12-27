@@ -1,4 +1,9 @@
-import AHS_Q22_Main
+module
+
+public import AHS_Q22_Main
+
+@[expose] public section
+
 
 /-!
 # Shared definitions for the full formalization of Theorem 1.1 (i) ⇒ (ii)

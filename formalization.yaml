@@ -4,16 +4,21 @@ version: "v0.4"
 project:
   name: "Deciding Whether a Lattice-Convex Set Has Finitely Many Observers"
   description: >-
-    An observer of a finite lattice-convex set X ⊆ ℤ^d is a lattice point outside X
-    whose addition preserves lattice convexity. We prove that X has infinitely many
-    observers if and only if its observer set contains an arithmetic line (Theorem 1.1),
-    give a decision procedure for checking whether a proposed arithmetic ray consists
-    entirely of observers (Theorem 1.2), and combine these with a finite covering
-    criterion into an executable algorithm that either lists all observers or returns
-    an arithmetic ray witnessing infinitude (Theorem 1.3), answering Question 22 of
-    Averkov, Hojny, and Schymura (Math. Program. 197 (2023), 1173–1200).
-    For d = 4, Proposition 5.1 exhibits an explicit arithmetic line of observers
-    for the lattice-width-2 set 2Δ₄.
+    A finite set X ⊆ ℤ^d is lattice-convex if conv(X) ∩ ℤ^d = X, and a lattice
+    point y ∉ X is an observer of X if X ∪ {y} is again lattice-convex. The
+    formalization proves, for every ambient dimension d and with no
+    full-dimensionality hypothesis, that the observer set of a lattice-convex X
+    is infinite if and only if it contains an arithmetic line p + ℤv (v ≠ 0), and
+    equivalently an arithmetic ray p + ℕv (Theorem 1.1). It gives an exact
+    Boolean test of whether a proposed ray consists of observers (Theorem 1.2),
+    and an explicit total Lean function that, on a lattice-convex input, returns
+    either the complete finite observer set or a base point and nonzero direction
+    of an infinite observer ray, and rejects inputs that are not lattice-convex
+    (Theorem 1.3). This answers, by an explicit algorithm, Question 22 of
+    Averkov, Hojny and Schymura (Math. Program. 197 (2023), 1173–1200) on
+    deciding finiteness of the observer set. Proposition 5.1 checks the
+    15-point set 2Δ₄ ⊆ ℤ⁴ of lattice width 2, whose observers contain the line
+    (k, 1, 1, 1). No running-time bound is claimed.
   authors:
     - name: "Jae-Hwa Hong"
       orcid: "0009-0000-2426-2695"
@@ -24,10 +29,10 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.OC"]
-  msc2020: ["52B20", "90C10", "52C07", "03B25", "68V20"]
+  msc2020: ["52B20", "52C07", "90C10", "03B25", "68V20"]
 
 sources:
-  - title: "Deciding Whether a Lattice-Convex Set Has Finitely Many Observers"
+  - title: "Deciding Whether a Lattice-Convex Set Has Finitely Many Observers (Zenodo preprint, version 2)"
     authors:
       - name: "Jae-Hwa Hong"
         orcid: "0009-0000-2426-2695"
@@ -36,41 +41,56 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25691833"
     relationship: "other"
     note: >-
-      Original result presented jointly as a Zenodo preprint (v2, CC BY 4.0) and
-      this accompanying Lean 4 formalization (Apache-2.0).
+      The result is first presented by this formalization together with its
+      accompanying preprint (Zenodo version 2, CC BY 4.0; all versions:
+      doi:10.5281/zenodo.25690916). The preprint has not been peer reviewed.
+      The branch palomar-submission ports the Lean sources of the Zenodo
+      snapshot (main, commit 4ce9e7b3) to Lean's module system and adds the
+      Challenge statement surface; proof bodies are unchanged.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
-  - title: "Relaxation complexity of lattice-convex sets"
+  - title: "Computational aspects of relaxation complexity: possibilities and limitations"
     authors:
       - "Gennadiy Averkov"
       - "Christopher Hojny"
       - "Matthias Schymura"
     contributors:
       - name: "Gennadiy Averkov"
-        role: "problem-proposer"
+        role: "problem-proposer (Question 22)"
       - name: "Christopher Hojny"
-        role: "problem-proposer"
+        role: "problem-proposer (Question 22)"
       - name: "Matthias Schymura"
-        role: "problem-proposer"
+        role: "problem-proposer (Question 22)"
     id: "doi:10.1007/s10107-021-01754-8"
-    type: "article"
-    location: "https://doi.org/10.1007/s10107-021-01754-8"
+    type: "paper"
+    location: "Mathematical Programming 197 (2023), 1173–1200; Question 22 on p. 1189"
     relationship: "background"
-    note: "Poses Question 22 (p. 1189) answered by this work."
-    license: "unknown"
+    note: >-
+      Poses Question 22, whether finiteness of the observer set of a
+      lattice-convex set is decidable. The authors have not been contacted
+      about this formalization.
+    license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
 
 related_formalizations: []
 
 status:
   scope: >-
-    Formalizes Theorems 1.1, 1.2, 1.3, the Boolean decision wrapper question22,
-    and Proposition 5.1 (4D lattice-width-2 example 2Δ₄ with explicit infinite
-    observer line ![k, 1, 1, 1]). Accepts finite lattice-convex sets of every
-    affine dimension in every positive ambient dimension d; for d ≥ 2 a set that
-    is not full-dimensional always has infinitely many observers, so the finite
-    case concerns full-dimensional sets. Built on Lean 4.35.0 and Mathlib commit
-    56a005855ea17e0b0958f73ec801ae140b0a1679.
+    Formalized and compared by Comparator: Theorem 1.1 (PaperCheck.paper11),
+    Theorem 1.2 (paper12), Theorem 1.3 (paper13), the decision wrapper
+    question22, and Proposition 5.1 (paper51), together with the bridge lemma
+    PaperCheck.lc_iff and the four theorems used inside the algorithm's
+    definitions (Digits.stable, convexCheck_iff, rayStops, stage_stops). The
+    statements quantify over finite sets X ⊆ ℤ^d in every ambient dimension d;
+    observers and lattice convexity are stated with Mathlib's convexHull ℝ.
+    The algorithm (run, rayDecision and every definition they use) appears
+    verbatim in Challenge.lean, so the statements are about that explicit
+    computable program. Not formalized: running-time or complexity bounds;
+    computability in the sense of Mathlib's Computable/ComputablePred
+    predicates (decidability is exhibited by the explicit Lean definitions);
+    and the paper's informal Remark 1.4 that for d ≥ 2 a non-full-dimensional
+    set always has infinitely many observers. Built with Lean 4.35.0 and
+    Mathlib v4.35.0 (commit 56a005855ea17e0b0958f73ec801ae140b0a1679).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -82,63 +102,107 @@ automation:
         - "Anthropic Claude"
         - "Google Gemini"
         - "OpenAI Codex"
-      framework: "n/a"
-      tool_setup: "AI-assisted proof exploration, Lean 4 formalization, Python verification scripts, drafting, and review"
+      framework: "agentic coding assistants (Claude Code, OpenAI Codex, Google Antigravity)"
+      tool_setup: >-
+        AI-assisted proof exploration, Lean 4 formalization and repair, Python
+        verification scripts, manuscript drafting, independent AI audits, and the
+        module-system port and Challenge extraction for this submission
       cost:
         wall_time: "not tracked"
         spend_usd: "subscription-based"
-        hardware: "local machine"
+        hardware: "local workstation (Windows), Lean builds run locally"
       prompting_notes: "n/a"
   spend_usd: "subscription-based"
   notes: >-
-    Author directed problem selection, verification criteria, and final approval.
-    Large language model systems assisted with proof exploration, formalization,
-    verification scripts, computational tests, drafting, and review. The author
-    takes full responsibility for the content.
+    The author chose the problem, set the verification criteria, directed the
+    AI systems, and approved the final statements. Large language model systems
+    produced most of the proof search, Lean code, scripts, and draft text, and
+    performed audits of the manuscript and Lean statements. The author takes
+    full responsibility for the content. Challenge.lean was extracted
+    mechanically from the proof sources (definitions copied verbatim, proofs
+    replaced by sorry) and checked against the Solution by lake comparator.
 
 fidelity:
   divergences: >-
-    none known in the formalized theorems; Remark 1.4 (non-full-dimensional sets
-    for d ≥ 2) is an informal background remark noting the d = 1 exception.
+    Lean states the results for finite sets of integer vectors in every ambient
+    dimension d, without the full-dimensionality assumption; the paper's Remark
+    1.4 (for d ≥ 2 a non-full-dimensional set has infinitely many observers) is
+    not formalized. Decidability is expressed by explicit computable definitions
+    (run, rayDecision) proved correct, not by Mathlib's computability
+    predicates, and no complexity bound is claimed. Lattice convexity and the
+    observer set are stated with Mathlib's convexHull ℝ; the algorithm uses an
+    equivalent finite-weight convex-hull predicate, related by PaperCheck.lc_iff.
+    The examples in Examples.lean run the algorithm only on small
+    one-dimensional inputs; Proposition 5.1 is proved, not executed.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "none"
+    - "AI audits by Anthropic Claude and OpenAI Codex sessions"
   notes: >-
-    Preprint; not yet peer reviewed externally. Verified by Lean 4.35.0 kernel checks
-    (no sorry, admit, custom axiom, or native_decide), PaperStatements.lean statement
-    equivalence against Mathlib's convexHull, independent Python verification scripts,
-    and SHA-256 checksums.
+    Not peer reviewed by a human expert. The Lean development builds with
+    warnings as errors and has no sorry, admit, native_decide, or custom axiom;
+    proofs were replayed by Lean's kernel and by the independent checkers
+    bundled with the toolchain (lake comparator with nanoda and con-ron for
+    this submission). Separate AI audit passes compared the manuscript with the
+    Lean statements and checked PaperStatements.lean against Mathlib's
+    convexHull. Novelty is not established by a systematic literature search;
+    the author is not aware of an earlier answer to Question 22.
 
 alignment:
   namespace: "PaperCheck"
   statements:
     - source: "Theorem 1.1"
       lean: "PaperCheck.paper11"
-      module: "PaperStatements"
+      module: "Challenge"
       status: "proved"
-      note: "Infinite observer set iff it contains an arithmetic line (equivalently ray)."
+      note: "Infinite observer set iff it contains an arithmetic line indexed by ℤ, iff it contains an arithmetic ray indexed by ℕ. Proof in PaperStatements."
     - source: "Theorem 1.2"
       lean: "PaperCheck.paper12"
-      module: "PaperStatements"
+      module: "Challenge"
       status: "proved"
-      note: "Boolean decision procedure for verifying whether a proposed arithmetic ray consists solely of observers."
+      note: "rayDecision returns true exactly when every point p + k v (k ∈ ℕ) is an observer, for lattice-convex X and v ≠ 0."
     - source: "Theorem 1.3"
       lean: "PaperCheck.paper13"
-      module: "PaperStatements"
+      module: "Challenge"
       status: "proved"
-      note: "Executable algorithm returning either the exact finite observer set or a witnessing infinite arithmetic ray."
+      note: "For lattice-convex X, run returns the exact finite observer set, or a base point and nonzero direction of an infinite observer ray."
     - source: "Question 22 (decision wrapper)"
       lean: "PaperCheck.question22"
-      module: "PaperStatements"
+      module: "Challenge"
       status: "proved"
-      note: "Option Bool wrapper distinguishing non-lattice-convex, finite-observer, and infinite-observer inputs."
+      note: "answer = (run X).map Sum.isLeft is none on non-lattice-convex input, some true iff finitely many observers, some false iff infinitely many."
     - source: "Proposition 5.1"
       lean: "PaperCheck.paper51"
-      module: "PaperStatements"
+      module: "Challenge"
       status: "proved"
-      note: "Explicit 4D lattice-width-2 set 2Δ₄ (15 points) with infinite observer line ![k, 1, 1, 1]."
+      note: "2Δ₄ has 15 points, is lattice-convex, has lattice width 2, and every (k, 1, 1, 1), k ∈ ℤ, is an observer."
+    - source: "Section 2 (definitions)"
+      lean: "PaperCheck.lc_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Lattice convexity via Mathlib's convexHull ℝ agrees with the finite-weight predicate used by the algorithm; it appears in the statement of paper12."
+    - source: "Section 6 (termination of the search)"
+      lean: "AHSQ22.Effective.stage_stops"
+      module: "Challenge"
+      status: "proved"
+      note: "Some stage of the dovetailed search answers; used by Nat.find in solve. Together with Digits.stable, convexCheck_iff and rayStops it is compared because the definitions of run and rayDecision use it."
+    - source: "Section 6 (exact integer test)"
+      lean: "AHSQ22.Effective.Digits.stable"
+      module: "Challenge"
+      status: "proved"
+      note: "The halving closure used by the exact integer-point test is finite."
+    - source: "Section 6 (input check)"
+      lean: "AHSQ22.Effective.convexCheck_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "convexCheck decides lattice convexity; run uses it to pass the proof argument to solve."
+    - source: "Theorem 1.2 (termination)"
+      lean: "AHSQ22.Effective.rayStops"
+      module: "Challenge"
+      status: "proved"
+      note: "For lattice-convex X and v ≠ 0 the ray search stops; used by Nat.find in rayDecision."
 
 acknowledgements: >-
-  Mathlib4 community, Lean FRO, and the authors of Averkov, Hojny, and Schymura (2023).
+  The Mathlib community and the Lean FRO, and the authors of Averkov, Hojny and
+  Schymura (2023), whose Question 22 motivated this work.
