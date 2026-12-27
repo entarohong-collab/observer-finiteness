@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper (doi:10.5281/zenodo.25690917)."
+message: "If you use this work, please cite the paper (doi:10.5281/zenodo.25690916 resolves to the latest version)."
 title: "Deciding Whether a Lattice-Convex Set Has Finitely Many Observers"
 type: software
 authors:
@@ -12,9 +12,9 @@ repository-code: "https://github.com/entarohong-collab/observer-finiteness"
 license:
   - Apache-2.0
   - CC-BY-4.0
-version: "1"
+version: "2"
 date-released: 2026-12-28
-doi: 10.5281/zenodo.25690917
+doi: 10.5281/zenodo.25690916
 keywords:
   - lattice convexity
   - observers
@@ -29,6 +29,6 @@ preferred-citation:
       given-names: Jae-Hwa
       orcid: "https://orcid.org/0009-0000-2426-2695"
   year: 2026
-  doi: 10.5281/zenodo.25690917
+  doi: 10.5281/zenodo.25690916
   publisher:
     name: Zenodo
