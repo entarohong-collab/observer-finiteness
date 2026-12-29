@@ -1,4 +1,9 @@
-import PaperStatements
+module
+
+public import PaperStatements
+
+@[expose] public section
+
 
 /-!
 # The published observer question in ordinary set notation

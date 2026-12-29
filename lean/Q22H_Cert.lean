@@ -1,4 +1,9 @@
-import Q22K_Final
+module
+
+public import Q22K_Final
+
+@[expose] public section
+
 
 /-!
 # Theorem 1.1 without hypotheses, and finite certificates for both answers of Question 22

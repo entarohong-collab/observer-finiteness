@@ -1,4 +1,9 @@
-import Q22H_Cert
+module
+
+public import Q22H_Cert
+
+@[expose] public section
+
 
 /-!
 # The ray test without hypotheses (Theorem 1.2, normalized ray `p₀ + k M e₁`)

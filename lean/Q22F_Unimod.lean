@@ -1,4 +1,9 @@
-import Q22F_Basic
+module
+
+public import Q22F_Basic
+
+@[expose] public section
+
 
 /-!
 # Reduction to the minimal-subspace normal form

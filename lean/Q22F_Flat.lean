@@ -1,4 +1,9 @@
-import Q22F_Slice
+module
+
+public import Q22F_Slice
+
+@[expose] public section
+
 
 /-!
 # Width bounds for the slices (Lemmas 2.2, 2.3 and 3.1 of the paper, and their consequences)

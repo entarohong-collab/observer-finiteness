@@ -1,4 +1,9 @@
-import AHS_Q22_All
+module
+
+public import AHS_Q22_All
+
+@[expose] public section
+
 
 /-!
 # AHS Question 22 in all dimensions. Executable decision with witnesses

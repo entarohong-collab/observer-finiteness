@@ -1,4 +1,10 @@
-import AHS_Q22_Complete
+module
+
+public import AHS_Q22_Complete
+meta import AHS_Q22_Complete
+
+@[expose] public section
+
 
 /-!
 Small executions of the verified definitions. These are tests only.

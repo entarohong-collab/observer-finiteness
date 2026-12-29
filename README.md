@@ -24,7 +24,19 @@ To build without Python, run `lake exe cache get` and then `lake build`. This ca
 
 The default target [ScopeCheck.lean](ScopeCheck.lean) imports [PaperStatements.lean](PaperStatements.lean), which imports [AHS_Q22_Complete.lean](AHS_Q22_Complete.lean). The build checks all three files. The last theorem is `PublishedScope.question22`. In every fixed dimension at least four, a valid input is accepted and the two Boolean answers characterize finiteness and infinitude. The more general results hold in every positive dimension.
 
-Lake 4.35 may recommend adding the `module` keyword for each of the 24 direct Mathlib imports. These messages concern the import style. The three project modules also pass the separate Lean compilation with warnings treated as errors.
+On this branch every Lean file uses Lean's module system (`module`, `public import` and `@[expose] public section`), as the Palomar registry requires. The proof libraries are built with warnings treated as errors.
+
+## Palomar registry submission
+
+This branch, `palomar-submission`, prepares the repository for the [Palomar registry](https://palomar-registry.org/). The `main` branch stays the snapshot of Zenodo version 2 ([doi:10.5281/zenodo.25691833](https://doi.org/10.5281/zenodo.25691833)).
+
+- [Challenge.lean](Challenge.lean) is the statement surface. It imports only Mathlib, copies verbatim every definition that the statements use, including the algorithm `run`, `rayDecision` and the procedures they call, and closes each compared theorem with `sorry`.
+- [PaperStatements.lean](PaperStatements.lean) is the Solution. [comparator.json](comparator.json) lists ten compared theorems: `PaperCheck.lc_iff`, `paper11`, `paper12`, `paper13`, `question22` and `paper51`, and the four theorems that the definitions of the algorithm use as termination or input-check proofs (`AHSQ22.Effective.Digits.stable`, `convexCheck_iff`, `rayStops` and `stage_stops`). Comparator requires every other definition reached from the statements to be identical in both modules.
+- [formalization.yaml](formalization.yaml) records provenance, scope, AI involvement and review status.
+
+Differences from `main`: every Lean file received the module header and `public import` lines, with proof bodies unchanged; [Examples.lean](Examples.lean) also uses `meta import` so that its `#eval` can run; [lakefile.toml](lakefile.toml) adds the libraries `Challenge`, `Examples` and `Q22Sources` (the modules under `lean/`). The records under `verification/`, `SHA256SUMS.txt`, `check_package.py` and `assemble.py` describe the Zenodo snapshot on `main` and are left unchanged, so their digests of the Lean files do not match this branch.
+
+To repeat the mechanical check on Linux with [bubblewrap](https://github.com/containers/bubblewrap) installed, run `lake exe cache get`, `lake build` and then `lake comparator`, adding the toolchain's `nanoda_bin` and `con-ron` as external kernels in a copy of `comparator.json`, as the Palomar template's `scripts/verify-comparator.sh` does.
 
 ## Where to read the proof
 
@@ -34,11 +46,11 @@ The [paper](Paper_AHS_Q22_Decidability_Observers_AllDims.tex) includes all four 
 
 | Result | Statement in ordinary lattice notation | Main proof |
 | --- | --- | --- |
-| Theorem 1.1. An infinite observer set contains an arithmetic line | [paper11](PaperStatements.lean#L50) | [ahs_q22_theorem_1_1](AHS_Q22_Complete.lean#L5724) |
-| Theorem 1.2. A proposed ray can be tested | [paper12](PaperStatements.lean#L59) | [rayDecision_iff](AHS_Q22_Complete.lean#L7466) |
-| Theorem 1.3. Termination and both witnesses | [paper13](PaperStatements.lean#L66) | [stage_stops](AHS_Q22_Complete.lean#L7537) and [ahs_q22_all_dims](AHS_Q22_Complete.lean#L7624) |
-| Input validation and decision | [question22](PaperStatements.lean#L89) | [run_spec](AHS_Q22_Complete.lean#L7600) |
-| Proposition 5.1. The 15-point example of width two | [paper51](PaperStatements.lean#L218) and [specified_line](PaperStatements.lean#L106) | [width_twoDelta4](AHS_Q22_Complete.lean#L7669) and [example_4d](AHS_Q22_Complete.lean#L7692) |
+| Theorem 1.1. An infinite observer set contains an arithmetic line | [paper11](PaperStatements.lean#L55) | [ahs_q22_theorem_1_1](AHS_Q22_Complete.lean#L5729) |
+| Theorem 1.2. A proposed ray can be tested | [paper12](PaperStatements.lean#L64) | [rayDecision_iff](AHS_Q22_Complete.lean#L7471) |
+| Theorem 1.3. Termination and both witnesses | [paper13](PaperStatements.lean#L71) | [stage_stops](AHS_Q22_Complete.lean#L7542) and [ahs_q22_all_dims](AHS_Q22_Complete.lean#L7629) |
+| Input validation and decision | [question22](PaperStatements.lean#L94) | [run_spec](AHS_Q22_Complete.lean#L7605) |
+| Proposition 5.1. The 15-point example of width two | [paper51](PaperStatements.lean#L223) and [specified_line](PaperStatements.lean#L111) | [width_twoDelta4](AHS_Q22_Complete.lean#L7674) and [example_4d](AHS_Q22_Complete.lean#L7697) |
 
 The geometric proof exhibits a line indexed by all integers. The executable search returns a ray indexed by nonnegative integers. The guarantee for the example is a proof about the output. The examples do not run the full search on the 15-point input.
 
@@ -63,15 +75,15 @@ def pt (z : ℤ) : IntPt 1 := fun _ => z
 | `some (.inl O)` | The observers are exactly the elements of the finite set `O`. |
 | `some (.inr (p, v))` | The direction is nonzero and every `p + k v` for a natural number `k` is an observer. |
 
-In [PaperStatements.lean](PaperStatements.lean#L87), `PaperCheck.answer` maps these outputs to `none`, `some true` and `some false`, respectively. The executable search is designed for a proof of decidability. No practical running-time bound is claimed.
+In [PaperStatements.lean](PaperStatements.lean#L92), `PaperCheck.answer` maps these outputs to `none`, `some true` and `some false`, respectively. The executable search is designed for a proof of decidability. No practical running-time bound is claimed.
 
 ## Source layout and mathematical details
 
 The [combined module](AHS_Q22_Complete.lean) and the 19 files under [lean/](lean/) contain identical proof bodies. The first 18 modules prove the geometric results. The last module supplies the executable algorithm, its correctness proof and the width calculation. Import the combined version or the modular version separately because they define the same names. To reproduce the combined source, run `python -B assemble.py lean ../assembled` with a fresh output directory.
 
-The modules with names beginning `Q22F_` handle slices and a minimal rational subspace, `Q22K_` develops flatness, and `Q22H_` connects the geometric certificates to the ray and line statements. The conditional lemma `ahs_q22_theorem_A` is an intermediate result. The full theorem [ahs_q22_theorem_1_1](AHS_Q22_Complete.lean#L5724) needs neither a decomposition nor an input flatness bound. Some proof comments use local numbering. Consult [the declaration map](verification/manuscript.json) for the correspondence to the paper.
+The modules with names beginning `Q22F_` handle slices and a minimal rational subspace, `Q22K_` develops flatness, and `Q22H_` connects the geometric certificates to the ray and line statements. The conditional lemma `ahs_q22_theorem_A` is an intermediate result. The full theorem [ahs_q22_theorem_1_1](AHS_Q22_Complete.lean#L5729) needs neither a decomposition nor an input flatness bound. Some proof comments use local numbering. Consult [the declaration map](verification/manuscript.json) for the correspondence to the paper.
 
-At a given index, [rayStop](AHS_Q22_Complete.lean#L7449) tests for a counterexample or a valid denominator. Both tests can fail at that index. The theorem `rayStops` ensures that some index passes. The equivalence [ticket_exact](AHS_Q22_Complete.lean#L7438) connects existence of a positive denominator certificate to observer membership at every index.
+At a given index, [rayStop](AHS_Q22_Complete.lean#L7454) tests for a counterexample or a valid denominator. Both tests can fail at that index. The theorem `rayStops` ensures that some index passes. The equivalence [ticket_exact](AHS_Q22_Complete.lean#L7443) connects existence of a positive denominator certificate to observer membership at every index.
 
 ## Further checks
 

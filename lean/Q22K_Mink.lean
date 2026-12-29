@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+@[expose] public section
+
 
 /-!
 # Minkowski's linear forms theorem

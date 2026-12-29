@@ -1,10 +1,15 @@
-import AHS_Q22_Defs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.Rat.Floor
+module
+
+public import AHS_Q22_Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Data.Rat.Floor
+
+@[expose] public section
+
 
 namespace AHSQ22
 

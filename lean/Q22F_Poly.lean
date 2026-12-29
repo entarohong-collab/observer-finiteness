@@ -1,6 +1,11 @@
-import Q22F_Basic
-import Mathlib.Analysis.Convex.KreinMilman
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import Q22F_Basic
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Mathlib.Analysis.Convex.Topology
+
+@[expose] public section
+
 
 /-!
 # Rational polytopes `{ω ≥ 0, A ω = b}` are convex hulls of finitely many rational points

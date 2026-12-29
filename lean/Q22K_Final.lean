@@ -1,5 +1,10 @@
-import Q22F_Final
-import Q22K_Flat
+module
+
+public import Q22F_Final
+public import Q22K_Flat
+
+@[expose] public section
+
 
 /-!
 # Theorem 1.1, (i) ⇒ (ii), with no hypotheses

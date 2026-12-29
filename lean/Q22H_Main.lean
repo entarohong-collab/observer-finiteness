@@ -1,4 +1,9 @@
-import Q22H_Ray
+module
+
+public import Q22H_Ray
+
+@[expose] public section
+
 
 /-!
 # Theorems 1.1–1.3 of the paper: the formalized statements
