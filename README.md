@@ -3,6 +3,8 @@
 Jae-Hwa Hong · Independent Researcher, Republic of Korea  
 [ORCID 0009-0000-2426-2695](https://orcid.org/0009-0000-2426-2695) · entarohong@gmail.com
 
+[Preprint v2 on Zenodo](https://doi.org/10.5281/zenodo.25691833) · [All versions](https://doi.org/10.5281/zenodo.25690916)
+
 This archive accompanies the paper answering [Question 22, p. 1189](https://pure.tue.nl/ws/portalfiles/portal/277790121/s10107_021_01754_8.pdf#page=18) of Averkov, Hojny, and Schymura, *Mathematical Programming* 197 (2023). The number refers to the published article. The input is a finite set of integer vectors in its given ambient lattice. No assumption on the dimension of its affine span is needed.
 
 The algorithm decides whether the observer set is finite. It returns the full set in the finite case and a starting point and nonzero direction for an arithmetic ray in the infinite case. The paper makes no claim about the general computability of rational relaxation complexity in Question 21.
